@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SLOT: POST_TITLE (also in og:title, JSON-LD headline, <h1> below) -->
+<title>POST_TITLE — Tolu</title>
+<!-- SLOT: POST_DESCRIPTION (also in og:description, JSON-LD description, index entry, feed.xml) -->
+<meta name="description" content="POST_DESCRIPTION">
+<meta property="og:title" content="POST_TITLE — Tolu">
+<meta property="og:description" content="POST_DESCRIPTION">
+<meta property="og:type" content="article">
+<!-- SLOT: canonical — replace slug -->
+<link rel="canonical" href="https://product-layer.com/blog/POST_SLUG.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Product Layer — Writing" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "POST_TITLE",
+  "description": "POST_DESCRIPTION",
+  "datePublished": "POST_DATE_ISO",
+  "author": { "@type": "Person", "name": "Tolu" },
+  "publisher": { "@type": "Organization", "name": "Product Layer", "url": "https://product-layer.com" },
+  "mainEntityOfPage": "https://product-layer.com/blog/POST_SLUG.html"
+}
+</script>
+</head>
+<body>
+
+<!-- ============================================================
+  POST TEMPLATE — to publish: copy this file to blog/<slug>.html
+  and fill every SLOT comment:
+    POST_TITLE, POST_DESCRIPTION, POST_SLUG, POST_DATE (+ ISO),
+    POST_TAG, READING_TIME, POST_BODY, PREV/NEXT links.
+  Then follow the 3-file workflow documented in blog/index.html.
+============================================================= -->
+
+<div style="background: #FBF9F5; color: #191817; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh;">
+
+  <!-- ===== NAV ===== -->
+  <header style="max-width: 680px; margin: 0 auto; padding: 28px 24px;">
+    <nav style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+      <a href="../index.html" class="hov-navy-deep" style="font-family: 'Newsreader', serif; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: #1F3864; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; margin: -8px 0;">
+        <!-- Layer-stack mark — bars fade toward the base -->
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink: 0;">
+          <rect x="1" y="3.5" width="22" height="7.5" fill="#1F3864"></rect>
+          <rect x="1" y="13.5" width="22" height="5" fill="#1F3864" opacity="0.55"></rect>
+          <rect x="1" y="21" width="22" height="3" fill="#1F3864" opacity="0.3"></rect>
+        </svg>
+        <span>Product Layer</span>
+      </a>
+      <div style="display: flex; gap: 28px; align-items: baseline;">
+        <a href="index.html" class="hov-navy" style="color: #6E685C; text-decoration: none; font-size: 15px; font-weight: 600;">Writing</a>
+        <!-- CALCOM_URL -->
+        <a href="https://cal.com/PLACEHOLDER" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid #1F3864; padding-bottom: 1px;">Book an Audit</a>
+      </div>
+    </nav>
+  </header>
+
+  <article style="max-width: 680px; margin: 0 auto; padding: clamp(40px, 8vw, 80px) 24px clamp(48px, 8vw, 80px);">
+
+    <!-- ===== POST HEADER ===== -->
+    <header style="margin: 0 0 clamp(36px, 6vw, 56px);">
+      <p style="margin: 0 0 20px; font-size: 14px; color: #6E685C; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline;">
+        <!-- SLOT: POST_DATE — keep datetime in ISO form -->
+        <time datetime="POST_DATE_ISO">POST_DATE</time>
+        <span style="color: #C9C1B0;">·</span>
+        <!-- SLOT: READING_TIME -->
+        <span>READING_TIME min read</span>
+        <span style="color: #C9C1B0;">·</span>
+        <!-- SLOT: POST_TAG — SMBs &amp; AI | The Leverage Loop | Building in Public -->
+        <span style="color: #1F3864; font-weight: 600;">POST_TAG</span>
+      </p>
+      <!-- SLOT: POST_TITLE -->
+      <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(32px, 6vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 0;">POST_TITLE</h1>
+    </header>
+
+    <!-- ===== SLOT: POST_BODY — reference markup below; replace entirely =====
+
+      Paragraph:
+        <p style="margin: 0 0 24px; font-size: 17px; color: #33312E; text-wrap: pretty;">…</p>
+
+      Section heading:
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 28px; letter-spacing: -0.015em; line-height: 1.2; margin: 44px 0 18px; color: #191817;">…</h2>
+
+      Blockquote (quoting someone):
+        <blockquote style="margin: 32px 0; padding: 0 0 0 24px; border-left: 2px solid #1F3864; font-family: 'Newsreader', serif; font-style: italic; font-size: 19px; line-height: 1.55; color: #33312E;">…</blockquote>
+
+      Pull quote (emphasizing your own line):
+        <p style="margin: 40px 0; font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(22px, 3.4vw, 28px); line-height: 1.35; color: #1F3864; text-wrap: balance;">…</p>
+    -->
+    <div>
+      <p style="margin: 0 0 24px; font-size: 17px; color: #33312E; text-wrap: pretty;">POST_BODY — replace this block with the essay, using the reference markup in the comment above.</p>
+    </div>
+    <!-- ===== END POST_BODY ===== -->
+
+    <!-- ===== POST FOOTER (identical on every post) ===== -->
+    <footer style="margin-top: clamp(48px, 8vw, 72px);">
+      <div style="width: 56px; border-top: 2px solid #1F3864; margin: 0 0 28px;"></div>
+      <p style="margin: 0 0 20px; font-size: 16px; color: #33312E; max-width: 56ch;">I'm Tolu — a product manager helping small businesses turn what they know into AI systems that work. If your business is adopting AI and nothing is sticking, start with the free AI Leverage Scorecard or book an AI Leverage Audit at Product Layer.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline;">
+        <a href="../index.html#scorecard" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">Get the Scorecard →</a>
+        <!-- CALCOM_URL -->
+        <a href="https://cal.com/PLACEHOLDER" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">Book an Audit →</a>
+      </div>
+
+      <!-- ===== PREV / NEXT ===== -->
+      <nav aria-label="More writing" style="margin-top: 48px; border-top: 1px solid #E7E2D8; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 15px;">
+        <a href="index.html" class="hov-navy" style="color: #6E685C; text-decoration: none; font-weight: 600;">← All writing</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 24px;">
+          <!-- SLOT: PREV_POST — older post; delete if none
+          <a href="PREV_SLUG.html" class="hov-navy" style="color: #6E685C; text-decoration: none; font-weight: 600;">← PREV_TITLE</a>
+          -->
+          <!-- SLOT: NEXT_POST — newer post; delete if none
+          <a href="NEXT_SLUG.html" class="hov-navy" style="color: #6E685C; text-decoration: none; font-weight: 600;">NEXT_TITLE →</a>
+          -->
+        </div>
+      </nav>
+    </footer>
+
+  </article>
+
+</div>
+
+</body>
+</html>
