@@ -84,4 +84,4 @@ supabase functions deploy scorecard-lead --no-verify-jwt
 ## Conventions
 
 - The design lives inline: every element carries its own styles so blocks can be copy-pasted whole (the publishing workflow depends on this). `assets/site.css` only holds what inline styles can't express — hover/focus states (`.hov-*`, `.focus-*`) and base page rules.
-- Tag values for posts: `smbs-ai` | `leverage-loop` | `building-public`.
+- Tag values for posts: `smbs-ai` | `playbook` | `field-notes`.
