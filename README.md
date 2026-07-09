@@ -9,6 +9,8 @@ Implemented from the Claude Design project ["Tolu's Product Consulting Practice"
 ```
 index.html                     Homepage (hero, process, case study, offers, scorecard, writing, about, footer)
 favicon.svg                    Layer-stack mark (three fading bars, navy tile)
+sitemap.xml                    Canonical URLs for search engines (add new posts here)
+robots.txt                     Crawl policy + sitemap pointer
 scorecard.md                   The AI Leverage Scorecard — question source of truth
 assets/scorecard.html          Print source for the Scorecard PDF (regen command inside)
 assets/scorecard.pdf           Branded Scorecard PDF emailed to leads
@@ -33,11 +35,14 @@ python3 -m http.server 8000
 
 ## Publishing a new essay
 
-Three-file change, documented in comments where each edit happens:
+Four-file change, documented in comments where each edit happens:
 
 1. Copy `blog/_template.html` → `blog/<slug>.html` and fill every `SLOT` comment.
 2. Add an entry at the top of the post list in `blog/index.html`, and update the homepage "Writing" section (latest three).
 3. Add an `<item>` to `blog/feed.xml`.
+4. Add a `<url>` entry to `sitemap.xml`.
+
+Then ship: `vercel deploy --prod`.
 
 ## Live state
 

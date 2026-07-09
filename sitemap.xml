@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add a <url> entry for each new blog post: canonical URL + publish date. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://productlayer.co/</loc>
+    <lastmod>2026-07-09</lastmod>
+  </url>
+  <url>
+    <loc>https://productlayer.co/blog/</loc>
+    <lastmod>2026-07-09</lastmod>
+  </url>
+  <url>
+    <loc>https://productlayer.co/blog/why-smbs-win-with-ai.html</loc>
+    <lastmod>2026-07-01</lastmod>
+  </url>
+</urlset>
