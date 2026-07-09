@@ -3,16 +3,20 @@
 //
 // Deploy:   supabase functions deploy scorecard-lead --no-verify-jwt
 // Secrets:  supabase secrets set RESEND_API_KEY=re_...
-//           (optional) NOTIFY_EMAIL, FROM_EMAIL, PDF_URL
+//           (optional) NOTIFY_EMAIL, FROM_EMAIL
+//
+// The PDF is embedded in pdf.ts so attachment delivery never depends on the
+// site being deployed — after regenerating assets/scorecard.pdf, rebuild
+// pdf.ts and redeploy (commands in README → "Scorecard delivery").
 //
 // The site posts { email, source } as JSON — see assets/leads.js.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { PDF_BASE64 } from "./pdf.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const NOTIFY_EMAIL = Deno.env.get("NOTIFY_EMAIL") ?? "tolu@promap.ai";
 const FROM_EMAIL = Deno.env.get("FROM_EMAIL") ?? "Tolu at Product Layer <tolu@promap.ai>";
-const PDF_URL = Deno.env.get("PDF_URL") ?? "https://productlayer.co/assets/scorecard.pdf";
 const SITE_URL = "https://productlayer.co";
 
 const ALLOWED_ORIGINS = new Set([
@@ -44,8 +48,7 @@ function visitorHtml() {
   return `
   <div style="font-family: Georgia, serif; color: #191817; max-width: 560px; margin: 0 auto; line-height: 1.6;">
     <p>Here's your <strong>AI Leverage Scorecard</strong> — twelve questions that predict whether AI
-    will compound in your business or scatter into abandoned subscriptions. It's attached, and also
-    lives at <a href="${PDF_URL}" style="color: #1F3864;">this link</a>.</p>
+    will compound in your business or scatter into abandoned subscriptions. It's attached.</p>
     <p>Five minutes, honest answers. The tally at the end tells you your next move.</p>
     <p>If your score lands anywhere below "Compounding" and you want the fast path: the
     <a href="${SITE_URL}/#book" style="color: #1F3864;"><strong>AI Leverage Audit</strong></a> maps
@@ -84,19 +87,19 @@ Deno.serve(async (req) => {
       .upsert({ email, source }, { onConflict: "email,source", ignoreDuplicates: true });
     if (dbError) console.error("lead insert failed:", dbError.message);
 
-    // 2) Send the visitor the PDF (attachment fetched by Resend from PDF_URL;
-    //    if that fetch fails, fall back to the link-only email).
+    // 2) Send the visitor the PDF, embedded as a base64 attachment so
+    //    delivery never depends on an external URL being live.
     const visitorEmail: Record<string, unknown> = {
       from: FROM_EMAIL,
       to: [email],
       subject: "Your AI Leverage Scorecard",
       html: visitorHtml(),
-      attachments: [{ path: PDF_URL, filename: "AI-Leverage-Scorecard.pdf" }],
+      attachments: [{ content: PDF_BASE64, filename: "AI-Leverage-Scorecard.pdf" }],
     };
     try {
       await sendEmail(visitorEmail);
     } catch (err) {
-      console.error("send with attachment failed, retrying link-only:", err);
+      console.error("send with attachment failed, retrying without:", err);
       delete visitorEmail.attachments;
       await sendEmail(visitorEmail);
     }

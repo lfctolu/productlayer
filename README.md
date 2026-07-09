@@ -66,16 +66,19 @@ The scorecard form (homepage) and subscribe form (blog) post JSON to a Supabase 
    supabase functions deploy scorecard-lead --no-verify-jwt
    ```
 
-   Optional secrets: `NOTIFY_EMAIL` (default `tolu@promap.ai`), `FROM_EMAIL`, `PDF_URL` (default `https://productlayer.co/assets/scorecard.pdf` — the attachment needs this to be live; until then the email automatically falls back to link-only).
+   Optional secrets: `NOTIFY_EMAIL` (default `tolu@promap.ai`), `FROM_EMAIL`. The PDF itself is embedded in the function (`pdf.ts`), so attachment delivery doesn't depend on the site being deployed.
 
 3. **Wire the site** — put the function URL, `https://<project-ref>.supabase.co/functions/v1/scorecard-lead`, into the `data-endpoint` attribute on both forms (`index.html` scorecard section, `blog/index.html` subscribe section).
 
-Regenerate the PDF after editing `assets/scorecard.html`:
+Regenerate the PDF after editing `assets/scorecard.html`, then re-embed it in the function and redeploy (the attachment ships inside the function as base64 in `pdf.ts`):
 
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
   --no-pdf-header-footer --virtual-time-budget=10000 \
   --print-to-pdf=assets/scorecard.pdf assets/scorecard.html
+{ printf 'export const PDF_BASE64 =\n  "'; base64 -i assets/scorecard.pdf | tr -d '\n'; printf '";\n'; } \
+  > supabase/functions/scorecard-lead/pdf.ts
+supabase functions deploy scorecard-lead --no-verify-jwt
 ```
 
 ## Conventions
