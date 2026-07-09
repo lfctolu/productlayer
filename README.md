@@ -39,12 +39,14 @@ Three-file change, documented in comments where each edit happens:
 2. Add an entry at the top of the post list in `blog/index.html`, and update the homepage "Writing" section (latest three).
 3. Add an `<item>` to `blog/feed.xml`.
 
-## Before launch
+## Live state
 
-- **Scorecard delivery** — deploy the Supabase function and set `data-endpoint` on both email-capture forms (next section). Until then, submitting falls back to a plain mailto request, so the forms are never dead.
-- **Testimonials** — the testimonials section in `index.html` is commented out until real client quotes exist.
+The site is live at [productlayer.co](https://productlayer.co) (Vercel project `productlayer`; ship changes with `vercel deploy --prod`).
 
-Already wired: booking runs without a backend — "Book an Audit" and "Apply for a Sprint" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`); swap for Cal.com or a form endpoint anytime. Contact links are wired: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu). The District Dental case study is written as illustrative (engagement shape, no claimed results) — update it when there are real numbers to cite.
+- **Booking** runs without a backend — "Book an Audit" and "Apply for a Sprint" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`).
+- **Scorecard delivery** is deployed — both email-capture forms post to the `scorecard-lead` Supabase function (setup details in the next section).
+- **Contact links**: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu).
+- The **District Dental case study** is written as illustrative (engagement shape, no claimed results) — update it when there are real numbers to cite.
 
 ## Scorecard delivery (Supabase + Resend)
 
