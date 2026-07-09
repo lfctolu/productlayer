@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The AI Leverage Scorecard — Product Layer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Print source for assets/scorecard.pdf — regenerate with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+       --no-pdf-header-footer --virtual-time-budget=10000 \
+       --print-to-pdf=assets/scorecard.pdf assets/scorecard.html          */
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #FBF9F5;
+    color: #191817;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { padding: 44px 56px; }
+
+  header { display: flex; align-items: center; gap: 9px; padding-bottom: 14px; border-bottom: 1px solid #E7E2D8; }
+  header svg { flex-shrink: 0; }
+  .wordmark { font-family: 'Newsreader', serif; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; color: #1F3864; }
+  .header-right { margin-left: auto; font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8B8474; }
+
+  h1 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 34px; line-height: 1.08; letter-spacing: -0.02em; margin: 26px 0 10px; }
+  .promise { font-size: 13px; color: #33312E; max-width: 62ch; margin: 0 0 14px; }
+  .howto { background: #F3EFE6; border: 1px solid #E7E2D8; padding: 12px 16px; font-size: 11.5px; color: #33312E; margin: 0 0 6px; }
+  .howto strong { color: #191817; }
+
+  .part { margin-top: 22px; break-inside: avoid-page; }
+  .part-head { display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid #1F3864; padding-bottom: 6px; margin-bottom: 4px; }
+  .part-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1F3864; white-space: nowrap; }
+  .part-title { font-family: 'Newsreader', serif; font-weight: 500; font-size: 16.5px; letter-spacing: -0.01em; }
+  .part-sub { margin-left: auto; font-family: 'Newsreader', serif; font-style: italic; font-size: 11.5px; color: #6E685C; }
+
+  .q { display: flex; gap: 16px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid #E7E2D8; break-inside: avoid; }
+  .q:last-child { border-bottom: none; }
+  .q-num { font-family: 'Newsreader', serif; font-weight: 500; font-size: 19px; color: #1F3864; line-height: 1.2; width: 20px; flex-shrink: 0; text-align: right; }
+  .q-body { flex: 1; }
+  .q-text { font-weight: 600; font-size: 12px; margin: 0 0 3px; line-height: 1.45; }
+  .q-why { font-family: 'Newsreader', serif; font-style: italic; font-size: 11px; color: #6E685C; margin: 0; line-height: 1.45; }
+  .score { display: flex; gap: 6px; flex-shrink: 0; padding-top: 2px; }
+  .box { width: 20px; height: 20px; border: 1px solid #C9C1B0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #8B8474; }
+  .score-hint { font-size: 8.5px; color: #8B8474; text-align: center; margin-top: 3px; letter-spacing: 0.04em; }
+
+  .results { break-before: page; }
+  .results h2 { font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; letter-spacing: -0.015em; margin: 26px 0 6px; }
+  .tally { font-size: 12px; color: #33312E; margin: 0 0 18px; }
+  .tally b { font-family: 'Newsreader', serif; font-size: 15px; color: #1F3864; }
+  .band { border: 1px solid #D9D2C4; border-top: 2px solid #1F3864; background: #FFFFFF; padding: 13px 16px; margin-bottom: 10px; break-inside: avoid; }
+  .band h3 { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: #1F3864; }
+  .band p { margin: 0; font-size: 11.5px; color: #33312E; }
+
+  .next { margin-top: 22px; border-top: 1px solid #E7E2D8; padding-top: 16px; break-inside: avoid; }
+  .next p { max-width: 66ch; }
+  .next .pitch { font-size: 12px; color: #33312E; margin: 0 0 10px; }
+  .cta { display: inline-block; background: #1F3864; color: #FBF9F5; font-weight: 600; font-size: 11.5px; padding: 9px 16px; text-decoration: none; }
+  .contact { margin-top: 14px; font-size: 10.5px; color: #6E685C; }
+  .contact a { color: #1F3864; text-decoration: none; font-weight: 600; }
+  .sig { margin-top: 20px; font-family: 'Newsreader', serif; font-style: italic; font-size: 12.5px; color: #33312E; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="1" y="3.5" width="22" height="7.5" fill="#1F3864"></rect>
+      <rect x="1" y="13.5" width="22" height="5" fill="#1F3864" opacity="0.55"></rect>
+      <rect x="1" y="21" width="22" height="3" fill="#1F3864" opacity="0.3"></rect>
+    </svg>
+    <span class="wordmark">Product Layer</span>
+    <span class="header-right">The AI Leverage Scorecard</span>
+  </header>
+
+  <h1>The AI Leverage Scorecard</h1>
+  <p class="promise">Twelve questions that predict whether AI will compound in your business — or scatter into abandoned subscriptions. They follow the four stages every AI investment lives or dies by: whether your knowledge is <strong>capturable</strong>, whether there's a <strong>workflow</strong> worth building on, whether you can <strong>measure</strong> what changes, and whether you <strong>own</strong> what you build.</p>
+  <p class="howto"><strong>How to score:</strong> answer each question with <strong>0</strong> (no), <strong>1</strong> (partly / sometimes), or <strong>2</strong> (confidently yes). Mark the box, tally at the end. About five minutes — honesty beats optimism here.</p>
+
+  <div class="part">
+    <div class="part-head">
+      <span class="part-label">Part 1</span>
+      <span class="part-title">Your knowledge</span>
+      <span class="part-sub">can AI learn how your business works?</span>
+    </div>
+    <div class="q">
+      <div class="q-num">1</div>
+      <div class="q-body">
+        <p class="q-text">If your most experienced person left tomorrow, could someone else run their core workflow from what's written down?</p>
+        <p class="q-why">AI can only use judgment that's been made explicit. Know-how that lives in one person's head is invisible to it — and leaves when they do.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">2</div>
+      <div class="q-body">
+        <p class="q-text">Could you list the ten decisions your business makes most often — and state the rules you actually use to make them?</p>
+        <p class="q-why">Repeated decisions with unwritten rules are the highest-leverage thing you can capture. If you can't name them, you can't systematize them.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">3</div>
+      <div class="q-body">
+        <p class="q-text">When work goes unusually well or badly — a big win, a lost customer, a costly mistake — does what you learned get recorded anywhere besides memory?</p>
+        <p class="q-why">Those moments are the training data of your business. Unrecorded, every lesson gets paid for again.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-head">
+      <span class="part-label">Part 2</span>
+      <span class="part-title">Your workflows</span>
+      <span class="part-sub">is there leverage worth building on?</span>
+    </div>
+    <div class="q">
+      <div class="q-num">4</div>
+      <div class="q-body">
+        <p class="q-text">Do you know which three workflows consume the most skilled hours in your business every week?</p>
+        <p class="q-why">AI leverage is concentrated, not spread evenly. If you don't know where the hours go, you'll automate the convenient instead of the valuable.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">5</div>
+      <div class="q-body">
+        <p class="q-text">Is there a task where your best person is dramatically better than your newest — because of know-how, not effort?</p>
+        <p class="q-why">That gap is capturable judgment. Closing it with a system raises everyone's floor to your best person's standard.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">6</div>
+      <div class="q-body">
+        <p class="q-text">Does patterned work — quotes, follow-ups, reports, intake — start from your templates, examples, and rules rather than from scratch?</p>
+        <p class="q-why">If humans start from a blank page, AI will too. Reusable patterns are what turn drafting from an hour into a review.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-head">
+      <span class="part-label">Part 3</span>
+      <span class="part-title">Your measurement</span>
+      <span class="part-sub">will you know if it's working?</span>
+    </div>
+    <div class="q">
+      <div class="q-num">7</div>
+      <div class="q-body">
+        <p class="q-text">Can you name one AI tool you've adopted that measurably changed a number you track?</p>
+        <p class="q-why">If the answer is no after a year of subscriptions, the problem isn't the tools — it's that nothing connects them to how your business actually works.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">8</div>
+      <div class="q-body">
+        <p class="q-text">Do you have a baseline — hours, cost, turnaround, conversion — for the workflow you'd improve first?</p>
+        <p class="q-why">No baseline, no proof. "It feels faster" is how abandoned tools survive on the credit card for another year.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">9</div>
+      <div class="q-body">
+        <p class="q-text">Could you tell within a month whether a new system made that number better or worse?</p>
+        <p class="q-why">Fast feedback is what separates an investment from a bet you forgot you placed.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-head">
+      <span class="part-label">Part 4</span>
+      <span class="part-title">Your ownership</span>
+      <span class="part-sub">does the value compound for you?</span>
+    </div>
+    <div class="q">
+      <div class="q-num">10</div>
+      <div class="q-body">
+        <p class="q-text">Do you know what business information your team pastes into free AI tools — and what happens to it?</p>
+        <p class="q-why">Unmanaged, your hard-earned context leaks into tools you don't control. Your edge shouldn't be someone else's training data.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">11</div>
+      <div class="q-body">
+        <p class="q-text">Is someone accountable for reviewing what AI produces and feeding corrections back, so the system gets better?</p>
+        <p class="q-why">Systems improve on real usage or they rot. A named owner is the difference between a learning loop and a launch that decays.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+    <div class="q">
+      <div class="q-num">12</div>
+      <div class="q-body">
+        <p class="q-text">If you cancelled every subscription tomorrow, would you still own the prompts, workflows, and captured knowledge your business runs on?</p>
+        <p class="q-why">Tools are rented; capability is owned. What you keep after churn is what actually compounds.</p>
+      </div>
+      <div class="score"><span class="box">0</span><span class="box">1</span><span class="box">2</span></div>
+    </div>
+  </div>
+
+  <div class="results">
+    <header>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1" y="3.5" width="22" height="7.5" fill="#1F3864"></rect>
+        <rect x="1" y="13.5" width="22" height="5" fill="#1F3864" opacity="0.55"></rect>
+        <rect x="1" y="21" width="22" height="3" fill="#1F3864" opacity="0.3"></rect>
+      </svg>
+      <span class="wordmark">Product Layer</span>
+      <span class="header-right">The AI Leverage Scorecard</span>
+    </header>
+
+    <h2>Your score</h2>
+    <p class="tally">Add up your twelve answers: <b>______ / 24</b></p>
+
+    <div class="band">
+      <h3>0–8 · Scattered</h3>
+      <p>AI spend will scatter until something holds it together. Don't buy another tool — pick one workflow and write down how your best person actually runs it. That single document is worth more than your next three subscriptions.</p>
+    </div>
+    <div class="band">
+      <h3>9–16 · Ready</h3>
+      <p>The raw material is there; the leverage is in sequencing. Choose the highest-value workflow, baseline it, and build one system against that number before touching anything else.</p>
+    </div>
+    <div class="band">
+      <h3>17–24 · Compounding</h3>
+      <p>You have capture and measurement discipline most businesses never build. Your move is scale: run the same loop across the next workflow, and the one after — your edge grows every month.</p>
+    </div>
+
+    <div class="next">
+      <p class="pitch">Wherever you landed, the next step is the same: know exactly which workflow to start with and what it's worth. That's what the <strong>AI Leverage Audit</strong> is for — two weeks, your data map created, your three highest-leverage workflows identified, with the math on each.</p>
+      <a class="cta" href="https://productlayer.co/#book">Book an AI Leverage Audit</a>
+      <p class="contact">productlayer.co &nbsp;·&nbsp; <a href="mailto:tolu@promap.ai">tolu@promap.ai</a></p>
+      <p class="sig">— Tolu · Product Layer</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -3,7 +3,7 @@
   RSS FEED — how to add an entry per new post:
   Copy one <item> block, paste it directly under <atom:link> (newest first), and fill in:
     <title>        the post title (escape & as &amp;)
-    <link>         https://product-layer.com/blog/<slug>.html
+    <link>         https://productlayer.co/blog/<slug>.html
     <guid>         same as <link>
     <description>  the one-line post description
     <pubDate>      RFC 822 format, e.g. Wed, 01 Jul 2026 09:00:00 GMT
@@ -12,16 +12,16 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Product Layer — Writing</title>
-    <link>https://product-layer.com/blog/</link>
+    <link>https://productlayer.co/blog/</link>
     <description>Essays on product bets, SMBs, and what AI actually changes for people who know their industry cold.</description>
     <language>en-us</language>
     <lastBuildDate>Wed, 01 Jul 2026 09:00:00 GMT</lastBuildDate>
-    <atom:link href="https://product-layer.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://productlayer.co/blog/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
       <title>The SMB advantage nobody talks about in AI</title>
-      <link>https://product-layer.com/blog/why-smbs-win-with-ai.html</link>
-      <guid>https://product-layer.com/blog/why-smbs-win-with-ai.html</guid>
+      <link>https://productlayer.co/blog/why-smbs-win-with-ai.html</link>
+      <guid>https://productlayer.co/blog/why-smbs-win-with-ai.html</guid>
       <description>Building got cheap for everyone. The scarce asset now is knowing which problems are worth solving — and domain experts already own it.</description>
       <pubDate>Wed, 01 Jul 2026 09:00:00 GMT</pubDate>
     </item>

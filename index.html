@@ -9,7 +9,7 @@
 <meta property="og:description" content="Every business has access to the same AI tools. Only you have your unique knowledge. Product Layer helps small businesses capture what they know and build AI systems that measurably improve how work gets done.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Product Layer">
-<link rel="canonical" href="https://product-layer.com/">
+<link rel="canonical" href="https://productlayer.co/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Product Layer — Writing" href="blog/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,19 +22,19 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://product-layer.com/#tolu",
+      "@id": "https://productlayer.co/#tolu",
       "name": "Tolu",
       "jobTitle": "Product Manager",
       "description": "Veteran product manager helping small businesses turn their judgment and know-how into AI systems that measurably improve how work gets done.",
-      "worksFor": { "@id": "https://product-layer.com/#org" },
+      "worksFor": { "@id": "https://productlayer.co/#org" },
       "sameAs": ["https://www.linkedin.com/in/tolubabalola/", "https://x.com/LFCtolu"]
     },
     {
       "@type": ["Organization", "ProfessionalService"],
-      "@id": "https://product-layer.com/#org",
+      "@id": "https://productlayer.co/#org",
       "name": "Product Layer",
-      "url": "https://product-layer.com",
-      "founder": { "@id": "https://product-layer.com/#tolu" },
+      "url": "https://productlayer.co",
+      "founder": { "@id": "https://productlayer.co/#tolu" },
       "description": "AI Leverage Audits and First Loop Sprints — turning small-business judgment into measured AI systems.",
       "priceRange": "$3,000–$12,000",
       "makesOffer": [
@@ -49,11 +49,17 @@
 <body>
 
 <!-- ============================================================
-  PLACEHOLDER URLS — wire these in minutes:
-  CALCOM_URL   = https://cal.com/PLACEHOLDER          (all "Book" links, here and on blog pages)
-  STRIPE_URL   = https://buy.stripe.com/PLACEHOLDER   (optional: swap onto Audit button)
-  FORM_ACTION  = scorecard form action — point at ConvertKit/Loops endpoint
-                 (same for the subscribe form in blog/index.html)
+  WIRING NOTES:
+  BOOKING      = "Book an Audit" / "Apply for a Sprint" toggle inline request
+                 forms; submitting composes an email to tolu@promap.ai in the
+                 visitor's own mail app (script at the bottom of this file).
+                 Swap for a Cal.com link or form endpoint anytime.
+  LEADS        = the scorecard + blog subscribe forms post to a Supabase edge
+                 function (assets/leads.js) that saves the lead, emails the
+                 PDF, and notifies Tolu — set data-endpoint on both forms
+                 after deploying (README → "Scorecard delivery")
+  SCORECARD    = questions in scorecard.md; branded PDF at assets/scorecard.pdf
+                 (source: assets/scorecard.html — regen command inside)
   TESTIMONIALS = section 7 below is commented out until real quotes exist
   (email, LinkedIn, and X are wired: tolu@promap.ai · /in/tolubabalola · x.com/LFCtolu)
 ============================================================= -->
@@ -73,19 +79,17 @@
     </a>
     <nav style="display: flex; gap: 28px; align-items: baseline;">
       <a href="blog/index.html" class="hov-navy" style="color: #6E685C; text-decoration: none; font-size: 15px; font-weight: 600;">Writing</a>
-      <!-- CALCOM_URL -->
-      <a href="https://cal.com/PLACEHOLDER" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid #1F3864; padding-bottom: 1px;">Book an Audit</a>
+      <a href="#book" data-open-form="audit" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid #1F3864; padding-bottom: 1px;">Book an Audit</a>
     </nav>
   </header>
 
   <!-- ===== 1. HERO ===== -->
   <section style="max-width: 720px; margin: 0 auto; padding: clamp(56px, 12vw, 128px) 24px clamp(64px, 12vw, 120px);">
-    <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 32px; color: #191817;"><span style="display: block; text-wrap: balance;">Every Business has access to the same AI Tools</span><span style="display: block; text-wrap: balance;">Only you have your unique knowledge</span></h1>
+    <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 32px; color: #191817;"><span style="display: block; text-wrap: balance;">Every Business has access to the same AI Tools</span><span style="display: block; text-wrap: balance; margin-top: 0.4em;">Only you have your unique knowledge</span></h1>
     <p style="font-size: clamp(18px, 2.4vw, 21px); line-height: 1.6; margin: 0 0 16px; max-width: 58ch; color: #33312E;">Your business runs on hard-earned judgment — founder instincts, employee experience, customer conversations, SOPs, and decisions repeated a thousand times. Most of it is invisible to AI, and it is your unique edge. Your right-to-win.</p>
     <p style="font-size: clamp(18px, 2.4vw, 21px); line-height: 1.6; margin: 0 0 44px; max-width: 58ch; color: #33312E;">I'm Tolu, a Product Management leader with 20 years of experience building in Big Tech for small businesses. Product Layer turns what your business knows into AI systems that work — and proves it with numbers.</p>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
-      <!-- CALCOM_URL -->
-      <a href="https://cal.com/PLACEHOLDER" class="hov-bg-navy-deep" style="display: inline-block; background: #1F3864; color: #FBF9F5; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 28px; letter-spacing: 0.01em;">Book an AI Leverage Audit</a>
+      <a href="#book" data-open-form="audit" class="hov-bg-navy-deep" style="display: inline-block; background: #1F3864; color: #FBF9F5; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 28px; letter-spacing: 0.01em;">Book an AI Leverage Audit</a>
       <a href="#scorecard" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 16px; font-weight: 500; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">Not ready? Score your business free →</a>
     </div>
   </section>
@@ -137,32 +141,68 @@
   <section style="border-top: 1px solid #E7E2D8;">
     <div style="max-width: 880px; margin: 0 auto; padding: clamp(56px, 10vw, 104px) 24px;">
       <p style="margin: 0 0 16px; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">Case study</p>
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 24px;">District Dental: many practices, one operating picture</h2>
-      <p style="margin: 0 0 16px; font-size: clamp(17px, 2.2vw, 19px); color: #33312E; max-width: 60ch;">District Dental is a holding company of small dental practices across the DMV. Every practice it acquires arrives with its own way of working — how the front desk keeps the schedule full, which insurers slow-walk claims, how the hygiene recall list actually gets worked, which patients need a call instead of a text. Almost none of it is written down. It lives in the office manager's head.</p>
-      <p style="margin: 0 0 48px; font-size: clamp(17px, 2.2vw, 19px); color: #33312E; max-width: 60ch;">That operating knowledge is most of what a holding company is buying — and it's what walks out the door with one resignation. Here's how the loop runs for a group like District Dental:</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 48px;">
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Newsreader', serif; font-size: 44px; font-weight: 500; color: #1F3864; line-height: 1;">1</span>
-          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #191817; letter-spacing: 0.01em;">Capture each practice's playbook.</h3>
-          <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">Working sessions with each front office map how the practice actually runs — scheduling, insurance, recall, referrals — into one data map District Dental owns. The first practice takes the longest; every one after gets faster.</p>
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 24px;">District Dental, before and after</h2>
+      <p style="margin: 0 0 48px; font-size: clamp(17px, 2.2vw, 19px); color: #33312E; max-width: 60ch;">District Dental runs a group of dental clinics across the DMV. Every dental practice leaks money in the same three places — what differs is whether they're worked from one person's memory, or by a system the group owns. The difference:</p>
+
+      <div style="display: flex; flex-direction: column; gap: 44px;">
+
+        <!-- Before/after row — unscheduled treatment -->
+        <div>
+          <p style="margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">Unscheduled treatment</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px;">
+            <div style="border-top: 1px solid #D9D2C4; padding-top: 18px;">
+              <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #8B8474; letter-spacing: 0.06em; text-transform: uppercase;">Today</p>
+              <p style="margin: 0; font-size: 16px; color: #6E685C; line-height: 1.6;">Tens of thousands of dollars of diagnosed treatment sits in the PMS, unscheduled. Follow-up happens when someone remembers — in whatever words come out that day.</p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #D9D2C4; border-top: 2px solid #1F3864; padding: 18px 20px 20px;">
+              <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #1F3864; letter-spacing: 0.06em; text-transform: uppercase;">With Product Layer</p>
+              <p style="margin: 0 0 12px; font-size: 16px; color: #33312E; line-height: 1.6;">A prioritized follow-up list — expiring benefits first, urgent teeth flagged — with outreach drafted in the office's own voice, ready to review and send.</p>
+              <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1F3864;">Measured: case acceptance · dollars scheduled from the backlog</p>
+            </div>
+          </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Newsreader', serif; font-size: 44px; font-weight: 500; color: #1F3864; line-height: 1;">2</span>
-          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #191817; letter-spacing: 0.01em;">Standardize what works.</h3>
-          <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">The best version of every workflow — whichever practice it came from — becomes the group standard, built into the tools each office already uses: recall outreach drafted from visit history, claims flagged before they age out, front-desk onboarding that doesn't depend on shadowing.</p>
+
+        <!-- Before/after row — claims & denials -->
+        <div>
+          <p style="margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">Claims &amp; denials</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px;">
+            <div style="border-top: 1px solid #D9D2C4; padding-top: 18px;">
+              <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #8B8474; letter-spacing: 0.06em; text-transform: uppercase;">Today</p>
+              <p style="margin: 0; font-size: 16px; color: #6E685C; line-height: 1.6;">Every payer wants something different: the narrative for a deep cleaning, the attachments that keep a crown claim from bouncing. Those rules live in one person's head — and appeals wait for her.</p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #D9D2C4; border-top: 2px solid #1F3864; padding: 18px 20px 20px;">
+              <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #1F3864; letter-spacing: 0.06em; text-transform: uppercase;">With Product Layer</p>
+              <p style="margin: 0 0 12px; font-size: 16px; color: #33312E; line-height: 1.6;">Payer quirks captured once, applied every time. Claims go out clean; denials come back to appeal drafts built from the office's past wins.</p>
+              <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1F3864;">Measured: denial rate · days in AR</p>
+            </div>
+          </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Newsreader', serif; font-size: 44px; font-weight: 500; color: #1F3864; line-height: 1;">3</span>
-          <h3 style="margin: 0; font-size: 17px; font-weight: 600; color: #191817; letter-spacing: 0.01em;">One picture for leadership.</h3>
-          <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">A weekly roll-up across practices — production, recall coverage, claims aging — drafted against the same definitions, so leadership compares offices instead of reconciling spreadsheets. When the next acquisition closes, there's a playbook to onboard it against.</p>
+
+        <!-- Before/after row — hygiene recall -->
+        <div>
+          <p style="margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">Hygiene recall</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 24px;">
+            <div style="border-top: 1px solid #D9D2C4; padding-top: 18px;">
+              <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #8B8474; letter-spacing: 0.06em; text-transform: uppercase;">Today</p>
+              <p style="margin: 0; font-size: 16px; color: #6E685C; line-height: 1.6;">The recall list gets blast-texted when there's a quiet hour. A lapsed perio patient and an overdue six-month cleaning get the same message — and most ignore it.</p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #D9D2C4; border-top: 2px solid #1F3864; padding: 18px 20px 20px;">
+              <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #1F3864; letter-spacing: 0.06em; text-transform: uppercase;">With Product Layer</p>
+              <p style="margin: 0 0 12px; font-size: 16px; color: #33312E; line-height: 1.6;">Lapsed patients ranked by clinical need, perio first, each with a personal draft that references their actual history — not a template.</p>
+              <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1F3864;">Measured: reappointment rate · hygiene chair utilization</p>
+            </div>
+          </div>
         </div>
+
       </div>
-      <p style="font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(20px, 3vw, 26px); line-height: 1.4; margin: 56px 0 0; max-width: 46ch; color: #191817;">The tenth acquisition should be easier than the first. That only happens when what each practice knows is captured somewhere it can compound.</p>
+
+      <p style="margin: 48px 0 0; font-size: 16px; color: #33312E; line-height: 1.65; max-width: 62ch; border-top: 1px solid #E7E2D8; padding-top: 28px;">And because District Dental is a group, what one clinic learns becomes every clinic's playbook — leadership sees recall coverage, claims aging, and production across locations on the same definitions, in one weekly picture.</p>
+      <p style="font-family: 'Newsreader', serif; font-style: italic; font-size: clamp(20px, 3vw, 26px); line-height: 1.4; margin: 40px 0 0; max-width: 46ch; color: #191817;">Every clinic runs on what its best people know. District Dental keeps it — and reuses it.</p>
     </div>
   </section>
 
   <!-- ===== 4. OFFERS ===== -->
-  <section style="border-top: 1px solid #E7E2D8;">
+  <section id="book" style="border-top: 1px solid #E7E2D8;">
     <div style="max-width: 880px; margin: 0 auto; padding: clamp(56px, 10vw, 104px) 24px;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 48px;">Two ways to work together</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
@@ -171,16 +211,32 @@
           <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 27px; margin: 0; letter-spacing: -0.01em;">AI Leverage Audit</h3>
           <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">$3,000 · 2 weeks</p>
           <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.65; flex-grow: 1;">In two weeks: your data map is created, your three highest-leverage workflows identified, and a sequenced roadmap of AI investments — with the math on each. Two working sessions, team interviews, and a written memo you own either way.</p>
-          <!-- CALCOM_URL (or STRIPE_URL for direct checkout) -->
-          <a href="https://cal.com/PLACEHOLDER" class="hov-bg-navy-deep" style="display: inline-block; align-self: flex-start; background: #1F3864; color: #FBF9F5; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 24px;">Book an Audit</a>
+          <!-- Toggles the request form below; submit composes an email to tolu@promap.ai -->
+          <button type="button" data-form-toggle="audit" class="hov-bg-navy-deep" style="align-self: flex-start; background: #1F3864; color: #FBF9F5; border: none; cursor: pointer; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 13px 24px;">Book an Audit</button>
+          <form id="form-audit" data-mail-form data-subject="AI Leverage Audit request" style="display: none; flex-direction: column; gap: 12px; border-top: 1px solid #E7E2D8; padding-top: 20px; margin-top: 4px;">
+            <input name="name" required placeholder="Your name" aria-label="Your name" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <input name="company" placeholder="Company (optional)" aria-label="Company" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <textarea name="message" rows="4" required placeholder="What's going on in the business? What should be easier than it is?" aria-label="Message" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none; resize: vertical; line-height: 1.5;"></textarea>
+            <button type="submit" class="hov-bg-navy-deep" style="align-self: flex-start; background: #1F3864; color: #FBF9F5; border: none; cursor: pointer; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 12px 22px;">Send request</button>
+            <p style="margin: 0; font-size: 13px; color: #6E685C; line-height: 1.5;">Opens your email app with everything filled in — or write directly to <a href="mailto:tolu@promap.ai" class="hov-navy" style="color: #1F3864; text-decoration: none; font-weight: 600;">tolu@promap.ai</a>.</p>
+          </form>
         </div>
 
         <div style="border: 1px solid #D9D2C4; background: #FFFFFF; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px;">
           <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 27px; margin: 0; letter-spacing: -0.01em;">First Loop Sprint</h3>
           <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">$12,000 · 4–6 weeks</p>
           <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.65; flex-grow: 1;">One workflow captured, one working system built in your tools, measured against your baseline. We build an actual working product, not just a pilot.</p>
-          <!-- MAILTO or application form -->
-          <a href="mailto:tolu@promap.ai?subject=First%20Loop%20Sprint" class="hov-bg-navy-tint" style="display: inline-block; align-self: flex-start; border: 1px solid #1F3864; color: #1F3864; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 24px;">Apply for a Sprint</a>
+          <!-- Toggles the application form below; submit composes an email to tolu@promap.ai -->
+          <button type="button" data-form-toggle="sprint" class="hov-bg-navy-tint" style="align-self: flex-start; background: transparent; border: 1px solid #1F3864; color: #1F3864; cursor: pointer; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 12px 24px;">Apply for a Sprint</button>
+          <form id="form-sprint" data-mail-form data-subject="First Loop Sprint application" style="display: none; flex-direction: column; gap: 12px; border-top: 1px solid #E7E2D8; padding-top: 20px; margin-top: 4px;">
+            <input name="name" required placeholder="Your name" aria-label="Your name" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <input name="company" placeholder="Company (optional)" aria-label="Company" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <textarea name="message" rows="4" required placeholder="Which workflow would you capture and build first?" aria-label="Message" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none; resize: vertical; line-height: 1.5;"></textarea>
+            <button type="submit" class="hov-bg-navy-deep" style="align-self: flex-start; background: #1F3864; color: #FBF9F5; border: none; cursor: pointer; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 12px 22px;">Send application</button>
+            <p style="margin: 0; font-size: 13px; color: #6E685C; line-height: 1.5;">Opens your email app with everything filled in — or write directly to <a href="mailto:tolu@promap.ai" class="hov-navy" style="color: #1F3864; text-decoration: none; font-weight: 600;">tolu@promap.ai</a>.</p>
+          </form>
         </div>
 
       </div>
@@ -193,10 +249,11 @@
     <div style="max-width: 720px; margin: 0 auto; padding: clamp(56px, 10vw, 104px) 24px;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 16px;">The AI Leverage Scorecard — free</h2>
       <p style="margin: 0 0 36px; font-size: clamp(17px, 2.2vw, 19px); color: #33312E; max-width: 52ch;">Twelve questions that predict whether AI will compound in your business or scatter into abandoned subscriptions. Score yourself in five minutes; see exactly where the leverage is.</p>
-      <!-- FORM_ACTION: point at your ConvertKit / Loops form endpoint.
-           ConvertKit: action="https://app.convertkit.com/forms/FORM_ID/subscriptions" method="post", input name="email_address"
-           Loops:      action="https://app.loops.so/api/newsletter-form/FORM_ID" method="post", input name="email" -->
-      <form action="#FORM_ACTION" method="post" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 520px;">
+      <!-- LEAD CAPTURE: after deploying the Supabase function (README → "Scorecard
+           delivery"), set data-endpoint to its URL:
+           https://<project-ref>.supabase.co/functions/v1/scorecard-lead
+           Until then, submitting falls back to a plain mailto request. -->
+      <form data-lead-form data-source="scorecard" data-endpoint="https://cypfmwqptzoqfrpodkva.supabase.co/functions/v1/scorecard-lead" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 520px;">
         <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" class="focus-rule-navy" style="flex: 1 1 240px; padding: 14px 16px; font-size: 16px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
         <button type="submit" class="hov-bg-navy-deep" style="flex: 0 0 auto; background: #1F3864; color: #FBF9F5; border: none; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 14px 24px; cursor: pointer;">Send me the Scorecard</button>
       </form>
@@ -223,10 +280,7 @@
   <!-- ===== 6. ABOUT ===== -->
   <section style="border-top: 1px solid #E7E2D8;">
     <div style="max-width: 720px; margin: 0 auto; padding: clamp(56px, 10vw, 104px) 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
-      <!-- Headshot placeholder — swap for a real <img> -->
-      <div style="flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; background: #E7E2D8; border: 1px solid #D9D2C4; display: flex; align-items: center; justify-content: center;">
-        <span style="font-family: 'Newsreader', serif; font-size: 40px; font-weight: 500; color: #8B8474;">T</span>
-      </div>
+      <img src="assets/headshot.jpg" alt="Tolu Babalola" width="104" height="104" style="flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 1px solid #D9D2C4;">
       <div style="flex: 1 1 380px;">
         <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 20px;">Who's behind this</h2>
         <p style="margin: 0 0 20px; font-size: clamp(17px, 2.2vw, 18px); color: #33312E; max-width: 56ch;">20 years as a product manager. Shipped several products at tech companies building frontier technology, such as Meta. Built and led product, engineering, design, and GTM pods. I've watched more businesses lose to scattered AI adoption than to competitors — Product Layer exists so what makes your business good becomes what makes it fast.</p>
@@ -273,6 +327,54 @@
   </footer>
 
 </div>
+
+<script src="assets/leads.js"></script>
+<script>
+(function () {
+  // Booking CTAs — the offer-card buttons toggle their request form; nav and
+  // hero links (data-open-form) jump to #book and make sure the form is open.
+  // Submitting composes the email in the visitor's own mail app — no backend.
+  var EMAIL = "tolu@promap.ai";
+
+  function setOpen(key, open) {
+    var form = document.getElementById("form-" + key);
+    var btn = document.querySelector('[data-form-toggle="' + key + '"]');
+    if (!form) return;
+    form.style.display = open ? "flex" : "none";
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+  }
+
+  document.querySelectorAll("[data-form-toggle]").forEach(function (btn) {
+    var key = btn.getAttribute("data-form-toggle");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "form-" + key);
+    btn.addEventListener("click", function () {
+      var form = document.getElementById("form-" + key);
+      var opening = form.style.display === "none";
+      setOpen(key, opening);
+      if (opening) form.querySelector("input").focus();
+    });
+  });
+
+  document.querySelectorAll("[data-open-form]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setOpen(link.getAttribute("data-open-form"), true);
+    });
+  });
+
+  document.querySelectorAll("[data-mail-form]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var get = function (n) { var f = form.elements[n]; return f ? f.value.trim() : ""; };
+      var subject = form.getAttribute("data-subject") + " — " + get("name");
+      var body = "Name: " + get("name") + "\nEmail: " + get("email") +
+        (get("company") ? "\nCompany: " + get("company") : "") + "\n\n" + get("message");
+      window.location.href = "mailto:" + EMAIL +
+        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  });
+})();
+</script>
 
 </body>
 </html>

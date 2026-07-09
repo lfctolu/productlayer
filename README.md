@@ -1,6 +1,6 @@
 # Product Layer — personal brand site
 
-Static site for [product-layer.com](https://product-layer.com): Tolu's product consulting practice, turning small-business judgment into measured AI systems.
+Static site for [productlayer.co](https://productlayer.co): Tolu's product consulting practice, turning small-business judgment into measured AI systems.
 
 Implemented from the Claude Design project ["Tolu's Product Consulting Practice"](https://claude.ai/design/p/97a0e83c-a1b6-47a7-bce6-4c172582b643) — that project is the design source of truth; this repo is the production build of it.
 
@@ -9,7 +9,13 @@ Implemented from the Claude Design project ["Tolu's Product Consulting Practice"
 ```
 index.html                     Homepage (hero, process, case study, offers, scorecard, writing, about, footer)
 favicon.svg                    Layer-stack mark (three fading bars, navy tile)
+scorecard.md                   The AI Leverage Scorecard — question source of truth
+assets/scorecard.html          Print source for the Scorecard PDF (regen command inside)
+assets/scorecard.pdf           Branded Scorecard PDF emailed to leads
+assets/leads.js                Scorecard/subscribe form handler — posts to the edge function
 assets/site.css                Base rules + hover/focus states (all layout styles are inline per element)
+assets/headshot.jpg            About-section headshot
+supabase/                      Lead capture backend: migration + scorecard-lead edge function
 blog/index.html                Essay index with client-side tag filtering
 blog/why-smbs-win-with-ai.html First essay
 blog/_template.html            Copy this to publish a new essay (not linked from anywhere)
@@ -33,16 +39,44 @@ Three-file change, documented in comments where each edit happens:
 2. Add an entry at the top of the post list in `blog/index.html`, and update the homepage "Writing" section (latest three).
 3. Add an `<item>` to `blog/feed.xml`.
 
-## Before launch — wire the placeholders
+## Before launch
 
-Grep for `PLACEHOLDER` to find them all:
-
-- **Cal.com** — `https://cal.com/PLACEHOLDER` on every "Book an Audit" link (all pages).
-- **Form action** — both email forms (`#FORM_ACTION` in `index.html` and `blog/index.html`) need a ConvertKit/Loops endpoint; exact snippets are in the comments above each form.
+- **Scorecard delivery** — deploy the Supabase function and set `data-endpoint` on both email-capture forms (next section). Until then, submitting falls back to a plain mailto request, so the forms are never dead.
 - **Testimonials** — the testimonials section in `index.html` is commented out until real client quotes exist.
-- **Headshot** — the about section uses a placeholder circle; swap for a real `<img>`.
 
-Contact links are wired: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu). The District Dental case study is written as illustrative (engagement shape, no claimed results) — update it when there are real numbers to cite.
+Already wired: booking runs without a backend — "Book an Audit" and "Apply for a Sprint" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`); swap for Cal.com or a form endpoint anytime. Contact links are wired: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu). The District Dental case study is written as illustrative (engagement shape, no claimed results) — update it when there are real numbers to cite.
+
+## Scorecard delivery (Supabase + Resend)
+
+The scorecard form (homepage) and subscribe form (blog) post JSON to a Supabase edge function that saves the lead to a `scorecard_leads` table, emails the visitor `assets/scorecard.pdf`, and sends a notification to `tolu@promap.ai`. All the code is in `supabase/`; going live takes three steps:
+
+1. **Supabase** — create a free project at [database.new](https://database.new), then:
+
+   ```sh
+   brew install supabase/tap/supabase
+   supabase login
+   supabase link --project-ref <your-project-ref>
+   supabase db push        # creates the scorecard_leads table (RLS on, service-role only)
+   ```
+
+2. **Resend** — create an account at [resend.com](https://resend.com), verify `promap.ai` as a sending domain (DNS records they give you), create an API key, then:
+
+   ```sh
+   supabase secrets set RESEND_API_KEY=re_xxxxxxxx
+   supabase functions deploy scorecard-lead --no-verify-jwt
+   ```
+
+   Optional secrets: `NOTIFY_EMAIL` (default `tolu@promap.ai`), `FROM_EMAIL`, `PDF_URL` (default `https://productlayer.co/assets/scorecard.pdf` — the attachment needs this to be live; until then the email automatically falls back to link-only).
+
+3. **Wire the site** — put the function URL, `https://<project-ref>.supabase.co/functions/v1/scorecard-lead`, into the `data-endpoint` attribute on both forms (`index.html` scorecard section, `blog/index.html` subscribe section).
+
+Regenerate the PDF after editing `assets/scorecard.html`:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
+  --no-pdf-header-footer --virtual-time-budget=10000 \
+  --print-to-pdf=assets/scorecard.pdf assets/scorecard.html
+```
 
 ## Conventions
 
