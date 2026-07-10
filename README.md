@@ -51,7 +51,7 @@ The site is live at [productlayer.co](https://productlayer.co) (Vercel project `
 - **Booking** runs without a backend — "Book an Audit" and "Apply for a Sprint" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`).
 - **Scorecard delivery** is deployed — both email-capture forms post to the `scorecard-lead` Supabase function (setup details in the next section).
 - **Contact links**: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu).
-- The **District Dental case study** is written as illustrative (engagement shape, no claimed results) — update it when there are real numbers to cite.
+- The homepage client-outcome section uses Brice A.'s real qualitative result. Add measured before/after figures when the client has approved numbers to publish.
 
 ## Scorecard delivery (Supabase + Resend)
 
