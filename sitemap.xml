@@ -3,14 +3,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://productlayer.co/</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://productlayer.co/blog/</loc>
-    <lastmod>2026-07-09</lastmod>
+    <lastmod>2026-07-20</lastmod>
+  </url>
+  <url>
+    <loc>https://productlayer.co/blog/true-cost-of-ai-small-business.html</loc>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://productlayer.co/blog/why-smbs-win-with-ai.html</loc>
-    <lastmod>2026-07-01</lastmod>
+    <lastmod>2026-07-20</lastmod>
   </url>
 </urlset>

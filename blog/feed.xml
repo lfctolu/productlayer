@@ -15,8 +15,16 @@
     <link>https://productlayer.co/blog/</link>
     <description>Essays on product bets, SMBs, and what AI actually changes for people who know their industry cold.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 01 Jul 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 20 Jul 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://productlayer.co/blog/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>The true cost of AI for a small business (it's not the AI)</title>
+      <link>https://productlayer.co/blog/true-cost-of-ai-small-business.html</link>
+      <guid>https://productlayer.co/blog/true-cost-of-ai-small-business.html</guid>
+      <description>The model is the cheapest line item on the invoice. The real money goes to teaching a system how your business actually works — and there's a way to buy that without funding a $90,000 surprise.</description>
+      <pubDate>Mon, 20 Jul 2026 09:00:00 GMT</pubDate>
+    </item>
 
     <item>
       <title>The SMB advantage nobody talks about in AI</title>
