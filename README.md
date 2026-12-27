@@ -15,6 +15,11 @@ llms.txt                       Plain-text site summary for AI answer engines (ad
 scorecard.md                   The AI Leverage Scorecard — question source of truth
 assets/scorecard.html          Print source for the Scorecard PDF (regen command inside)
 assets/scorecard.pdf           Branded Scorecard PDF emailed to leads
+fractional-cpo.html            Service page: fractional chief product officer
+ai-audit.html                  Service page: AI Leverage Audit
+og.png                         Share image (1200x630) used by every page
+vercel.json                    Redirects: www and index.html addresses to the canonical ones
+assets/booking.js              Audit, sprint, and fractional CPO form handler: posts to the booking-request function
 assets/leads.js                Scorecard/subscribe form handler — posts to the edge function
 assets/site.css                Base rules + hover/focus states (all layout styles are inline per element)
 assets/headshot.jpg            About-section headshot
@@ -50,7 +55,7 @@ Then ship: `vercel deploy --prod`.
 
 The site is live at [productlayer.co](https://productlayer.co) (Vercel project `productlayer`; ship changes with `vercel deploy --prod`).
 
-- **Booking** runs without a backend — "Book an Audit", "Apply for a Sprint", and "Inquire about Fractional CPO" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`).
+- **Booking** forms post to the `booking-request` Supabase function (`supabase/functions/booking-request`), which saves the request to `booking_requests` and emails `tolu@promap.ai` with reply-to set to the visitor. If the function is unreachable, the page opens an email draft instead. To go live: `supabase db push`, then `supabase functions deploy booking-request --no-verify-jwt` (it reuses the scorecard secrets).
 - **Scorecard delivery** is deployed — both email-capture forms post to the `scorecard-lead` Supabase function (setup details in the next section).
 - **Contact links**: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu).
 - The homepage client-outcome section uses Brice A.'s real qualitative result. Add measured before/after figures when the client has approved numbers to publish.
