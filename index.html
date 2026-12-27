@@ -18,6 +18,12 @@
 <meta property="og:description" content="Every business has access to the same AI tools. Only you have your unique knowledge. Product Layer helps small businesses capture what they know and build AI systems that measurably improve how work gets done.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Product Layer">
+<meta property="og:url" content="https://productlayer.co/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@LFCtolu">
+<meta name="twitter:creator" content="@LFCtolu">
+<meta name="twitter:title" content="Product Layer — Turn your business's judgment into AI systems that compound">
+<meta name="twitter:description" content="Every business has access to the same AI tools. Only you have your unique knowledge. Product Layer helps small businesses capture what they know and build AI systems that measurably improve how work gets done.">
 <link rel="canonical" href="https://productlayer.co/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Product Layer — Writing" href="blog/feed.xml">
@@ -32,11 +38,13 @@
     {
       "@type": "Person",
       "@id": "https://productlayer.co/#tolu",
-      "name": "Tolu",
-      "jobTitle": "Product Manager",
-      "description": "Veteran product manager helping small businesses turn their judgment and know-how into AI systems that measurably improve how work gets done.",
+      "name": "Tolu Babalola",
+      "jobTitle": "Fractional CPO & Product Advisor",
+      "url": "https://productlayer.co/",
+      "description": "Product leader with 15+ years building business products, marketplaces, and AI systems for small businesses, including Meta Business Suite, OYO, Cratejoy, and an exited startup.",
       "worksFor": { "@id": "https://productlayer.co/#org" },
-      "sameAs": ["https://www.linkedin.com/in/tolubabalola/", "https://x.com/LFCtolu"]
+      "sameAs": ["https://www.linkedin.com/in/tolubabalola/", "https://x.com/LFCtolu"],
+      "knowsAbout": ["Fractional CPO", "Small Business AI", "Marketplaces", "B2B SaaS", "Product Strategy"]
     },
     {
       "@type": ["Organization", "ProfessionalService"],
@@ -44,11 +52,12 @@
       "name": "Product Layer",
       "url": "https://productlayer.co",
       "founder": { "@id": "https://productlayer.co/#tolu" },
-      "description": "AI Leverage Audits and First Loop Sprints — turning small-business judgment into measured AI systems.",
+      "description": "AI Leverage Audits, First Loop Sprints, and fractional CPO leadership for growing small businesses, B2B SaaS companies, and marketplaces.",
       "priceRange": "$3,000–$12,000",
       "makesOffer": [
         { "@type": "Offer", "name": "AI Leverage Audit", "price": "3000", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "First Loop Sprint", "price": "12000", "priceCurrency": "USD" }
+        { "@type": "Offer", "name": "First Loop Sprint", "price": "12000", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Fractional CPO & Advisory", "description": "Custom retainer, ongoing. Product strategy, roadmap discipline, team hiring and mentoring, and AI product leadership without a full-time executive hire." }
       ]
     }
   ]
@@ -59,8 +68,8 @@
 
 <!-- ============================================================
   WIRING NOTES:
-  BOOKING      = "Book an Audit" / "Apply for a Sprint" toggle inline request
-                 forms; submitting composes an email to tolu@promap.ai in the
+  BOOKING      = "Book an Audit" / "Apply for a Sprint" / "Inquire about Fractional
+                 CPO" toggle inline request forms; submitting composes an email to tolu@promap.ai in the
                  visitor's own mail app (script at the bottom of this file).
                  Swap for a Cal.com link or form endpoint anytime.
   LEADS        = the scorecard + blog subscribe forms post to a Supabase edge
@@ -95,7 +104,7 @@
   <section style="max-width: 720px; margin: 0 auto; padding: clamp(56px, 12vw, 128px) 24px clamp(64px, 12vw, 120px);">
     <h1 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(38px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 32px; color: #191817;"><span style="display: block; text-wrap: balance;">Every Business has access to the same AI Tools</span><span style="display: block; text-wrap: balance; margin-top: 0.4em;">Only you have your unique knowledge</span></h1>
     <p style="font-size: clamp(18px, 2.4vw, 21px); line-height: 1.6; margin: 0 0 16px; max-width: 58ch; color: #33312E;">Your business runs on hard-earned judgment — founder instincts, employee experience, customer conversations, SOPs, and decisions repeated a thousand times. Most of it is invisible to AI, and it is your unique edge. Your right-to-win.</p>
-    <p style="font-size: clamp(18px, 2.4vw, 21px); line-height: 1.6; margin: 0 0 44px; max-width: 58ch; color: #33312E;">I'm Tolu, a Product Management leader with 20 years of experience building in Big Tech for small businesses. Product Layer turns what your business knows into AI systems that work — and proves it with numbers.</p>
+    <p style="font-size: clamp(18px, 2.4vw, 21px); line-height: 1.6; margin: 0 0 44px; max-width: 58ch; color: #33312E;">I'm Tolu. I've spent 15+ years building business products, marketplaces, and AI systems for small businesses: Meta Business Suite, used by 40M+ SMBs, plus OYO, Cratejoy, and a startup I founded and sold. Product Layer brings that to founders through AI systems, consulting, and fractional CPO leadership — and proves it with numbers.</p>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
       <a href="#book" data-open-form="audit" class="hov-bg-navy-deep" style="display: inline-block; background: #1F3864; color: #FBF9F5; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 28px; letter-spacing: 0.01em;">Book an AI Leverage Audit</a>
       <a href="#scorecard" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 16px; font-weight: 500; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">Not ready? Score your business free →</a>
@@ -177,7 +186,7 @@
   <!-- ===== 5. OFFERS ===== -->
   <section id="book" style="border-top: 1px solid #E7E2D8;">
     <div style="max-width: 880px; margin: 0 auto; padding: clamp(56px, 10vw, 104px) 24px;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 48px;">Two ways to work together</h2>
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 48px;">Three ways to work together</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
 
         <div style="border: 1px solid #D9D2C4; background: #FFFFFF; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px;">
@@ -212,6 +221,23 @@
           </form>
         </div>
 
+        <!-- Spans the full row so three cards sit cleanly in the two-column grid -->
+        <div style="grid-column: 1 / -1; border: 1px solid #D9D2C4; background: #FFFFFF; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px;">
+          <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 27px; margin: 0; letter-spacing: -0.01em;">Fractional CPO &amp; Advisory</h3>
+          <p style="margin: 0; font-size: 15px; font-weight: 600; color: #1F3864; letter-spacing: 0.02em;">Custom retainer · Ongoing</p>
+          <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.65; flex-grow: 1; max-width: 66ch;">For growing SMBs, B2B SaaS, and marketplace founders who need senior product leadership without a full-time executive hire. Product strategy, a roadmap with discipline behind it, help hiring and mentoring the team, and leadership on where AI belongs in the product.</p>
+          <!-- Toggles the inquiry form below; submit composes an email to tolu@promap.ai -->
+          <button type="button" data-form-toggle="fractional" class="hov-bg-navy-tint" style="align-self: flex-start; background: transparent; border: 1px solid #1F3864; color: #1F3864; cursor: pointer; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 12px 24px;">Inquire about Fractional CPO</button>
+          <form id="form-fractional" data-mail-form data-subject="Fractional CPO inquiry" style="display: none; flex-direction: column; gap: 12px; border-top: 1px solid #E7E2D8; padding-top: 20px; margin-top: 4px;">
+            <input name="name" required placeholder="Your name" aria-label="Your name" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <input name="company" placeholder="Company (optional)" aria-label="Company" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none;">
+            <textarea name="message" rows="4" required placeholder="What are you building, and where is product getting stuck?" aria-label="Message" class="focus-rule-navy" style="width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: 'Instrument Sans', system-ui, sans-serif; border: 1px solid #C9C1B0; background: #FFFFFF; color: #191817; outline: none; resize: vertical; line-height: 1.5;"></textarea>
+            <button type="submit" class="hov-bg-navy-deep" style="align-self: flex-start; background: #1F3864; color: #FBF9F5; border: none; cursor: pointer; font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 12px 22px;">Send inquiry</button>
+            <p style="margin: 0; font-size: 13px; color: #6E685C; line-height: 1.5;">Opens your email app with everything filled in — or write directly to <a href="mailto:tolu@promap.ai" class="hov-navy" style="color: #1F3864; text-decoration: none; font-weight: 600;">tolu@promap.ai</a>.</p>
+          </form>
+        </div>
+
       </div>
       <p style="margin: 24px 0 0; font-size: 15px; color: #6E685C;">Most clients start with the Audit. Sprint clients can continue on a monthly Learning Loop retainer.</p>
     </div>
@@ -239,6 +265,11 @@
       <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 36px;">Writing</h2>
       <div style="display: flex; flex-direction: column;">
         <!-- LATEST-3 ENTRY — copy this block, paste at top, keep max three -->
+        <a href="blog/when-smbs-need-a-fractional-cpo.html" style="border-top: 1px solid #E7E2D8; padding: 20px 0; text-decoration: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;">
+          <span style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(19px, 2.6vw, 23px); letter-spacing: -0.01em; color: #191817;">When a small business actually needs a fractional CPO (and when it doesn't)</span>
+          <span style="font-size: 14px; color: #6E685C;">December 26, 2026</span>
+        </a>
+        <!-- END LATEST-3 ENTRY -->
         <a href="blog/true-cost-of-ai-small-business.html" style="border-top: 1px solid #E7E2D8; padding: 20px 0; text-decoration: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px;">
           <span style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(19px, 2.6vw, 23px); letter-spacing: -0.01em; color: #191817;">The true cost of AI for a small business (it's not the AI)</span>
           <span style="font-size: 14px; color: #6E685C;">July 20, 2026</span>
@@ -261,9 +292,36 @@
       <img src="assets/headshot.jpg" alt="Tolu Babalola" width="104" height="104" style="flex: 0 0 auto; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 1px solid #D9D2C4;">
       <div style="flex: 1 1 380px;">
         <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(28px, 4.5vw, 40px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 20px;">Who's behind this</h2>
-        <p style="margin: 0 0 20px; font-size: clamp(17px, 2.2vw, 18px); color: #33312E; max-width: 56ch;">20 years as a product manager. Shipped several products at tech companies building frontier technology, such as Meta. Built and led product, engineering, design, and GTM pods. I've watched more businesses lose to scattered AI adoption than to competitors — Product Layer exists so what makes your business good becomes what makes it fast.</p>
-        <!-- LINKEDIN -->
-        <a href="https://www.linkedin.com/in/tolubabalola/" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">LinkedIn →</a>
+        <p style="margin: 0 0 20px; font-size: clamp(17px, 2.2vw, 18px); color: #33312E; max-width: 56ch;">I'm Tolu Babalola. I've spent 15+ years building business products, marketplaces, and AI systems, as a founder and as a product executive.</p>
+        <div style="margin: 0 0 24px; border-bottom: 1px solid #E7E2D8;">
+          <div style="border-top: 1px solid #E7E2D8; padding: 14px 0;">
+            <p style="margin: 0 0 4px; font-size: 16px; color: #191817; line-height: 1.5;"><strong style="font-weight: 600;">Meta</strong> <span style="font-size: 14px; color: #6E685C;">Head of Product, Business Suite Platform · 2020–present</span></p>
+            <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">The platform 40M+ SMBs use to manage their profiles and run ads across Facebook, Instagram, and WhatsApp, including Meta Pay, AI optimizations, and identity and permissions.</p>
+          </div>
+          <div style="border-top: 1px solid #E7E2D8; padding: 14px 0;">
+            <p style="margin: 0 0 4px; font-size: 16px; color: #191817; line-height: 1.5;"><strong style="font-weight: 600;">OYO</strong> <span style="font-size: 14px; color: #6E685C;">VP of Product · 2019–2020</span></p>
+            <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">Launched and scaled the US and UK markets after the $1B SoftBank round, leading 3 Group PMs, 11 PMs, and 100+ engineers to $40M+ in first-year revenue.</p>
+          </div>
+          <div style="border-top: 1px solid #E7E2D8; padding: 14px 0;">
+            <p style="margin: 0 0 4px; font-size: 16px; color: #191817; line-height: 1.5;"><strong style="font-weight: 600;">Cratejoy</strong> <span style="font-size: 14px; color: #6E685C;">Head of Growth &amp; Product · 2015–2019</span></p>
+            <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">Took a B2B SaaS product and turned it into a $25M/yr marketplace, with payments on Stripe and Braintree.</p>
+          </div>
+          <div style="border-top: 1px solid #E7E2D8; padding: 14px 0;">
+            <p style="margin: 0 0 4px; font-size: 16px; color: #191817; line-height: 1.5;"><strong style="font-weight: 600;">Cater2Me</strong> <span style="font-size: 14px; color: #6E685C;">Senior PM · 2014–2015</span></p>
+            <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">B2B2C corporate food marketplace serving clients like Uber and Google.</p>
+          </div>
+          <div style="border-top: 1px solid #E7E2D8; padding: 14px 0;">
+            <p style="margin: 0 0 4px; font-size: 16px; color: #191817; line-height: 1.5;"><strong style="font-weight: 600;">College2Startup</strong> <span style="font-size: 14px; color: #6E685C;">Founder, exited · 2008–2013</span></p>
+            <p style="margin: 0; font-size: 16px; color: #33312E; line-height: 1.6;">ML-driven job board, scaled to $3M in revenue at exit.</p>
+          </div>
+        </div>
+        <p style="margin: 0 0 20px; font-size: clamp(17px, 2.2vw, 18px); color: #33312E; max-width: 56ch;">I've watched more businesses lose to scattered AI adoption than to competitors — Product Layer exists so what makes your business good becomes what makes it fast.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline;">
+          <!-- LINKEDIN -->
+          <a href="https://www.linkedin.com/in/tolubabalola/" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">LinkedIn →</a>
+          <!-- X -->
+          <a href="https://x.com/LFCtolu" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">X →</a>
+        </div>
       </div>
     </div>
   </section>

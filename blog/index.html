@@ -18,6 +18,12 @@
 <meta property="og:description" content="Essays on small businesses, AI, and turning hard-earned judgment into operating leverage.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Product Layer">
+<meta property="og:url" content="https://productlayer.co/blog/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@LFCtolu">
+<meta name="twitter:creator" content="@LFCtolu">
+<meta name="twitter:title" content="Writing — Product Layer">
+<meta name="twitter:description" content="Essays on small businesses, AI, and turning hard-earned judgment into operating leverage.">
 <link rel="canonical" href="https://productlayer.co/blog/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="alternate" type="application/rss+xml" title="Product Layer — Writing" href="feed.xml">
@@ -29,7 +35,7 @@
 <body>
 
 <!-- ============================================================
-  PUBLISHING WORKFLOW — adding a new essay is a 4-file change:
+  PUBLISHING WORKFLOW — adding a new essay is a 5-file change:
 
   1. NEW POST: copy blog/_template.html → blog/<slug>.html,
      fill every SLOT comment (POST_TITLE, POST_DESCRIPTION, POST_DATE,
@@ -45,6 +51,8 @@
   3. FEED: add an <item> to blog/feed.xml (instructions in that file).
 
   4. SITEMAP: add a <url> entry to sitemap.xml at the repo root.
+
+  5. LLMS: add the essay to the "Essays" list in llms.txt at the repo root.
 ============================================================= -->
 
 <div style="background: #FBF9F5; color: #191817; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; min-height: 100vh;">
@@ -89,6 +97,21 @@
   <section style="max-width: 720px; margin: 0 auto; padding: 24px 24px clamp(56px, 9vw, 96px);">
 
     <!-- POST ENTRY — copy this block for each new essay, paste at top -->
+    <article data-tag="playbook" style="border-top: 1px solid #E7E2D8; padding: 36px 0;">
+      <h2 style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -0.015em;">
+        <a href="when-smbs-need-a-fractional-cpo.html" class="hov-navy" style="color: #191817; text-decoration: none;">When a small business actually needs a fractional CPO (and when it doesn't)</a>
+      </h2>
+      <p style="margin: 0 0 14px; font-size: 16px; color: #33312E; max-width: 56ch;">Three signs a growing business needs senior product leadership part-time, the cases where an agency, a full-time VP, or a solo builder is the better buy, and what the first 90 days should deliver.</p>
+      <p style="margin: 0; font-size: 14px; color: #6E685C; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline;">
+        <time datetime="2026-12-26">December 26, 2026</time>
+        <span style="color: #C9C1B0;">·</span>
+        <span>6 min read</span>
+        <span style="color: #C9C1B0;">·</span>
+        <span style="color: #1F3864; font-weight: 600;">The Playbook</span>
+      </p>
+    </article>
+    <!-- END POST ENTRY -->
+
     <article data-tag="field-notes" style="border-top: 1px solid #E7E2D8; padding: 36px 0;">
       <h2 style="margin: 0 0 10px; font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; letter-spacing: -0.015em;">
         <a href="true-cost-of-ai-small-business.html" class="hov-navy" style="color: #191817; text-decoration: none;">The true cost of AI for a small business (it's not the AI)</a>
@@ -125,8 +148,8 @@
   <!-- ===== EMAIL CAPTURE ===== -->
   <section style="border-top: 1px solid #E7E2D8; background: #F3EFE6;">
     <div style="max-width: 720px; margin: 0 auto; padding: clamp(48px, 9vw, 88px) 24px;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 14px;">Get new essays and the Bet Scorecard</h2>
-      <p style="margin: 0 0 32px; font-size: 17px; color: #33312E; max-width: 52ch;">One essay when it's worth your time, plus the twelve questions that predict whether a product gets traction.</p>
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.015em; line-height: 1.15; margin: 0 0 14px;">Get new essays and the AI Leverage Scorecard</h2>
+      <p style="margin: 0 0 32px; font-size: 17px; color: #33312E; max-width: 52ch;">One essay when it's worth your time, plus the twelve questions that predict whether AI will compound in your business.</p>
       <!-- LEAD CAPTURE: same Supabase function as the homepage scorecard form —
            set data-endpoint after deploying (README → "Scorecard delivery"). -->
       <form data-lead-form data-source="blog-subscribe" data-endpoint="https://cypfmwqptzoqfrpodkva.supabase.co/functions/v1/scorecard-lead" style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 520px;">
@@ -141,7 +164,9 @@
     <div style="max-width: 720px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; font-size: 14px; color: #6E685C;">
       <a href="../index.html" style="color: #1F3864; text-decoration: none; font-weight: 600;">← Home</a>
       <a href="feed.xml" class="hov-navy" style="color: #6E685C; text-decoration: none;">RSS</a>
-      <span>© 2026 Tolu</span>
+      <a href="https://www.linkedin.com/in/tolubabalola/" class="hov-navy" style="color: #6E685C; text-decoration: none;">LinkedIn</a>
+      <a href="https://x.com/LFCtolu" class="hov-navy" style="color: #6E685C; text-decoration: none;">X</a>
+      <span>© 2026 Product Layer · Tolu Babalola</span>
     </div>
   </footer>
 

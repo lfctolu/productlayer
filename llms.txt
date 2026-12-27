@@ -1,0 +1,43 @@
+# Product Layer
+
+> Product Layer (https://productlayer.co/) is the product consulting practice of Tolu Babalola. It helps small businesses, B2B SaaS companies, and marketplace founders turn what they know into AI systems that measurably improve how work gets done, and provides fractional CPO leadership without a full-time executive hire.
+
+## Tolu Babalola
+
+Fractional CPO and product advisor with 15+ years (since April 2008) building business products, marketplaces, and AI systems.
+
+- **Meta**, Head of Product, Meta Business Suite Platform (Aug 2020–Present): serves 40M+ SMBs managing profiles and ads across Facebook, Instagram, and WhatsApp, with Meta Pay, AI optimizations, and identity and permissions.
+- **OYO**, VP of Product (May 2019–Aug 2020): launched and scaled the US and UK markets after the $1B SoftBank round; led 3 Group PMs, 11 PMs, and 100+ engineers; $40M+ first-year revenue.
+- **Cratejoy**, Head of Growth & Product (Jun 2015–May 2019): turned a B2B SaaS product into a $25M/yr marketplace, with Stripe and Braintree payments.
+- **Cater2Me**, Senior PM (Mar 2014–May 2015): B2B2C corporate food marketplace with clients including Uber and Google.
+- **College2Startup**, Founder, exited (Apr 2008–Nov 2013): ML-driven job board scaled to $3M revenue at exit.
+
+## Capabilities
+
+- Fractional CPO leadership: product strategy, roadmap discipline, team hiring and mentoring
+- AI systems for small businesses, built on the company's own knowledge and measured against a baseline
+- Marketplace and B2B SaaS product strategy
+- AI product leadership
+
+Every AI engagement runs the same four-stage loop: capture, build, measure, improve.
+
+## Offers
+
+- [AI Leverage Audit](https://productlayer.co/#book): $3,000, 2 weeks. A data map, the three highest-leverage workflows, and a sequenced roadmap of AI investments with the math on each.
+- [First Loop Sprint](https://productlayer.co/#book): $12,000, 4–6 weeks. One workflow captured and one working system built in the client's tools, measured against a baseline.
+- [Fractional CPO & Advisory](https://productlayer.co/#book): custom retainer, ongoing. For growing SMBs, B2B SaaS, and marketplace founders who need product strategy, roadmap discipline, team hiring and mentoring, and AI product leadership without a full-time executive hire.
+- [AI Leverage Scorecard](https://productlayer.co/#scorecard): free. Twelve questions that predict whether AI will compound in a business or scatter into abandoned subscriptions.
+
+## Essays
+
+- [When a small business actually needs a fractional CPO (and when it doesn't)](https://productlayer.co/blog/when-smbs-need-a-fractional-cpo.html): three signs a growing business needs part-time product leadership, when an agency, full-time VP, or solo builder is the better buy, and what the first 90 days should deliver. December 26, 2026.
+- [The true cost of AI for a small business (it's not the AI)](https://productlayer.co/blog/true-cost-of-ai-small-business.html): where the money goes in small business AI projects, and how to avoid the $90,000 surprise. July 20, 2026.
+- [The SMB advantage nobody talks about in AI](https://productlayer.co/blog/why-smbs-win-with-ai.html): building got cheap, so the scarce asset is knowing which problems are worth solving. July 1, 2026.
+
+All essays: https://productlayer.co/blog/ (RSS: https://productlayer.co/blog/feed.xml)
+
+## Contact
+
+- Email: tolu@promap.ai
+- LinkedIn: https://www.linkedin.com/in/tolubabalola/
+- X: https://x.com/LFCtolu

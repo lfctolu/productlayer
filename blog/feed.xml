@@ -15,8 +15,16 @@
     <link>https://productlayer.co/blog/</link>
     <description>Essays on product bets, SMBs, and what AI actually changes for people who know their industry cold.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 20 Jul 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://productlayer.co/blog/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>When a small business actually needs a fractional CPO (and when it doesn't)</title>
+      <link>https://productlayer.co/blog/when-smbs-need-a-fractional-cpo.html</link>
+      <guid>https://productlayer.co/blog/when-smbs-need-a-fractional-cpo.html</guid>
+      <description>Three signs a growing business needs senior product leadership part-time, the cases where an agency, a full-time VP, or a solo builder is the better buy, and what the first 90 days should deliver.</description>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
 
     <item>
       <title>The true cost of AI for a small business (it's not the AI)</title>
