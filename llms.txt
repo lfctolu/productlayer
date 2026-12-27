@@ -17,7 +17,7 @@ Small business teams in Texas, such as HVAC, plumbing and electrical companies, 
 
 ## Client work
 
-- Local marketing company (Brice A.): an AI proposal system built on the company's own campaign data.
+- Local marketing company (Brice A.): an AI proposal system built on the company's own campaign data. A proposal took up to 3 days and is now ready for the team to review in under 10 minutes. The company sends twice as many proposals, its campaign estimates are within 3%, and it has closed about 20% more business.
 - Behavioral health firm (Sam B.): an AI co-admin that answers repeat client and partner questions from the firm's own data and runs in its office.
 
 ## Offers
