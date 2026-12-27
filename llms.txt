@@ -1,29 +1,30 @@
 # Product Layer
 
-> Product Layer (https://productlayer.co/) is the product consulting practice of Tolu Babalola. It helps small businesses, B2B SaaS companies, and marketplace founders turn what they know into AI systems that measurably improve how work gets done, and provides fractional chief product officer (CPO) leadership without a full-time executive hire.
+> Product Layer (https://productlayer.co/) is the consulting practice of Tolu Babalola. It helps Texas small businesses hand their slowest work to AI: Tolu works with the team to build an AI tool for the job that slows them down most. It also offers fractional chief product officer (CPO) leadership to startups.
 
 ## Tolu Babalola
 
-Fractional CPO and product advisor with 15+ years (since April 2008) building business products, marketplaces, and AI systems.
+Based in Texas. 15+ years (since April 2008) building software that businesses run on.
 
-- **Cratejoy**, Head of Growth & Product (Jun 2015–May 2019): turned a B2B SaaS product into a $25M/yr marketplace, with Stripe and Braintree payments.
+- **Cratejoy**, Head of Growth & Product (Jun 2015–May 2019): the store builder and tools that subscription box shops ran on, and the marketplace that brought them buyers.
 - **College2Startup**, Founder, exited (Apr 2008–Nov 2013): ML-driven job board scaled to $3M revenue at exit.
-- **OYO**, VP of Product (May 2019–Aug 2020): launched and scaled the US and UK markets after the $1B SoftBank round; led 3 Group PMs, 11 PMs, and 100+ engineers; $40M+ first-year revenue.
-- **Cater2Me**, Senior PM (Mar 2014–May 2015): B2B2C corporate food marketplace with clients including Uber and Google.
+- **OYO**, VP of Product (May 2019–Aug 2020): product for the US and UK launch; led 3 Group PMs, 11 PMs, and 100+ engineers.
+- **Cater2Me**, Senior PM (Mar 2014–May 2015): office food ordering from local restaurants, with clients including Uber and Google.
 
-## Capabilities
+## Who it helps
 
-- Fractional CPO leadership: product strategy, roadmap discipline, team hiring and mentoring
-- AI systems for small businesses, built on the company's own knowledge and measured against a baseline
-- Marketplace and B2B SaaS product strategy
-- AI product leadership
+Small business teams in Texas, such as HVAC, plumbing and electrical companies, dental and medical offices, contractors and remodelers, marketing and creative agencies, property managers, and shops and distributors. Common first jobs: drafting quotes and proposals, answering repeat questions, writing up site visits, sorting repair requests, and tracking stock and vendor prices.
 
-Every AI engagement runs the same four-stage loop: capture, build, measure, improve.
+## Client work
+
+- Local marketing company (Brice A.): an AI proposal system built on the company's own campaign data.
+- Behavioral health firm (Sam B.): an AI co-admin that answers repeat client and partner questions from the firm's own data and runs in its office.
 
 ## Offers
 
-- [AI Leverage Audit](https://productlayer.co/ai-audit.html): $3,000, 2 weeks. A data map, the three highest-leverage workflows, and a sequenced roadmap of AI investments with the math on each.
-- [First Loop Sprint](https://productlayer.co/#book): $12,000, 4–6 weeks. One workflow captured and one working system built in the client's tools, measured against a baseline.
+- [Half day with your team](https://productlayer.co/ai-help.html): $1,000, taken off the next step. One slow job, timed. The team leaves with a working first version and written steps.
+- [Your first job, handed over](https://productlayer.co/ai-help.html): from $3,500. One job set up on the company's own information, the team trained until they run it on their own, and a check after 30 days.
+- [A system built on your data](https://productlayer.co/ai-help.html): from $12,000. A custom build for companies with more staff and more quotes, with the team trained until they run it on their own.
 - [Fractional CPO & Advisory](https://productlayer.co/fractional-cpo.html): custom retainer, ongoing. For growing SMBs, B2B SaaS, and marketplace founders who need product strategy, roadmap discipline, team hiring and mentoring, and AI product leadership without a full-time executive hire.
 - [AI Leverage Scorecard](https://productlayer.co/#scorecard): free. Twelve questions that predict whether AI will compound in a business or scatter into abandoned subscriptions.
 

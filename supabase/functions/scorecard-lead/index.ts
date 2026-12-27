@@ -5,14 +5,12 @@
 // Secrets:  supabase secrets set RESEND_API_KEY=re_...
 //           (optional) NOTIFY_EMAIL, FROM_EMAIL
 //
-// The PDF is embedded in pdf.ts so attachment delivery never depends on the
-// site being deployed — after regenerating assets/scorecard.pdf, rebuild
-// pdf.ts and redeploy (commands in README → "Scorecard delivery").
+// The PDF is attached from its public address, so the site must be live. If the
+// attachment fails, the email still goes out without it.
 //
 // The site posts { email, source } as JSON — see assets/leads.js.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { PDF_BASE64 } from "./pdf.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
 const NOTIFY_EMAIL = Deno.env.get("NOTIFY_EMAIL") ?? "tolu@promap.ai";
@@ -50,9 +48,9 @@ function visitorHtml() {
     <p>Here's your <strong>AI Leverage Scorecard</strong> — twelve questions that predict whether AI
     will compound in your business or scatter into abandoned subscriptions. It's attached.</p>
     <p>Five minutes, honest answers. The tally at the end tells you your next move.</p>
-    <p>If your score lands anywhere below "Compounding" and you want the fast path: the
-    <a href="${SITE_URL}/#book" style="color: #1F3864;"><strong>AI Leverage Audit</strong></a> maps
-    your three highest-leverage workflows in two weeks, with the math on each.</p>
+    <p>If you'd like a hand with the first job, I spend
+    <a href="${SITE_URL}/ai-help.html" style="color: #1F3864;"><strong>half a day with your team</strong></a>,
+    and they leave with a first version that works.</p>
     <p style="color: #6E685C;">— Tolu · <a href="${SITE_URL}" style="color: #1F3864;">Product Layer</a></p>
   </div>`;
 }
@@ -87,14 +85,13 @@ Deno.serve(async (req) => {
       .upsert({ email, source }, { onConflict: "email,source", ignoreDuplicates: true });
     if (dbError) console.error("lead insert failed:", dbError.message);
 
-    // 2) Send the visitor the PDF, embedded as a base64 attachment so
-    //    delivery never depends on an external URL being live.
+    // 2) Send the visitor the PDF, attached from the live site.
     const visitorEmail: Record<string, unknown> = {
       from: FROM_EMAIL,
       to: [email],
       subject: "Your AI Leverage Scorecard",
       html: visitorHtml(),
-      attachments: [{ content: PDF_BASE64, filename: "AI-Leverage-Scorecard.pdf" }],
+      attachments: [{ path: `${SITE_URL}/assets/scorecard.pdf`, filename: "AI-Leverage-Scorecard.pdf" }],
     };
     try {
       await sendEmail(visitorEmail);

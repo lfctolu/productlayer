@@ -1,13 +1,13 @@
 # Product Layer — personal brand site
 
-Static site for [productlayer.co](https://productlayer.co): Tolu's product consulting practice, turning small-business judgment into measured AI systems.
+Static site for [productlayer.co](https://productlayer.co): Tolu's consulting practice, helping Texas small businesses hand their slowest work to AI.
 
 Implemented from the Claude Design project ["Tolu's Product Consulting Practice"](https://claude.ai/design/p/97a0e83c-a1b6-47a7-bce6-4c172582b643) — that project is the design source of truth; this repo is the production build of it.
 
 ## Structure
 
 ```
-index.html                     Homepage (hero, process, case study, offers, scorecard, writing, about, footer)
+index.html                     Homepage (hero, before-and-after stories, cards by trade, steps, prices, request form, scorecard, about, writing)
 favicon.svg                    Layer-stack mark (three fading bars, navy tile)
 sitemap.xml                    Canonical URLs for search engines (add new posts here)
 robots.txt                     Crawl policy + sitemap pointer
@@ -16,10 +16,10 @@ scorecard.md                   The AI Leverage Scorecard — question source of 
 assets/scorecard.html          Print source for the Scorecard PDF (regen command inside)
 assets/scorecard.pdf           Branded Scorecard PDF emailed to leads
 fractional-cpo.html            Service page: fractional chief product officer
-ai-audit.html                  Service page: AI Leverage Audit
+ai-help.html                   Service page: AI help for small businesses, with prices
 og.png                         Share image (1200x630) used by every page
 vercel.json                    Redirects: www and index.html addresses to the canonical ones
-assets/booking.js              Audit, sprint, and fractional CPO form handler: posts to the booking-request function
+assets/booking.js              Request form handler (homepage, ai-help.html, fractional-cpo.html): posts to the booking-request function
 assets/leads.js                Scorecard/subscribe form handler — posts to the edge function
 assets/site.css                Base rules + hover/focus states (all layout styles are inline per element)
 assets/headshot.jpg            About-section headshot
@@ -80,19 +80,16 @@ The scorecard form (homepage) and subscribe form (blog) post JSON to a Supabase 
    supabase functions deploy scorecard-lead --no-verify-jwt
    ```
 
-   Optional secrets: `NOTIFY_EMAIL` (default `tolu@promap.ai`), `FROM_EMAIL`. The PDF itself is embedded in the function (`pdf.ts`), so attachment delivery doesn't depend on the site being deployed.
+   Optional secrets: `NOTIFY_EMAIL` (default `tolu@promap.ai`), `FROM_EMAIL`. The function attaches the PDF from its public address on the site, so deploy the site first.
 
 3. **Wire the site** — put the function URL, `https://<project-ref>.supabase.co/functions/v1/scorecard-lead`, into the `data-endpoint` attribute on both forms (`index.html` scorecard section, `blog/index.html` subscribe section).
 
-Regenerate the PDF after editing `assets/scorecard.html`, then re-embed it in the function and redeploy (the attachment ships inside the function as base64 in `pdf.ts`):
+Regenerate the PDF after editing `assets/scorecard.html`, then deploy the site:
 
 ```sh
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu \
   --no-pdf-header-footer --virtual-time-budget=10000 \
   --print-to-pdf=assets/scorecard.pdf assets/scorecard.html
-{ printf 'export const PDF_BASE64 =\n  "'; base64 -i assets/scorecard.pdf | tr -d '\n'; printf '";\n'; } \
-  > supabase/functions/scorecard-lead/pdf.ts
-supabase functions deploy scorecard-lead --no-verify-jwt
 ```
 
 ## Conventions

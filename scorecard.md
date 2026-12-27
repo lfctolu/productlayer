@@ -64,7 +64,7 @@ The questions follow the four stages every AI investment lives or dies by: wheth
 
 ---
 
-Wherever you landed, the next step is the same: know exactly which workflow to start with and what it's worth. That's what the [AI Leverage Audit](https://productlayer.co/#book) is for — two weeks, your data map created, your three highest-leverage workflows identified, with the math on each.
+Wherever you landed, the next step is the same: pick one slow job and time it. In a [half day with your team](https://productlayer.co/ai-help.html), we do that together, and the people who do the job leave with a first version that works.
 
 Questions? [tolu@promap.ai](mailto:tolu@promap.ai)
 
