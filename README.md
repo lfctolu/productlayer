@@ -11,6 +11,7 @@ index.html                     Homepage (hero, process, case study, offers, scor
 favicon.svg                    Layer-stack mark (three fading bars, navy tile)
 sitemap.xml                    Canonical URLs for search engines (add new posts here)
 robots.txt                     Crawl policy + sitemap pointer
+llms.txt                       Plain-text site summary for AI answer engines (add new posts here)
 scorecard.md                   The AI Leverage Scorecard — question source of truth
 assets/scorecard.html          Print source for the Scorecard PDF (regen command inside)
 assets/scorecard.pdf           Branded Scorecard PDF emailed to leads
@@ -35,12 +36,13 @@ python3 -m http.server 8000
 
 ## Publishing a new essay
 
-Four-file change, documented in comments where each edit happens:
+Five-file change, documented in comments where each edit happens:
 
 1. Copy `blog/_template.html` → `blog/<slug>.html` and fill every `SLOT` comment.
 2. Add an entry at the top of the post list in `blog/index.html`, and update the homepage "Writing" section (latest three).
 3. Add an `<item>` to `blog/feed.xml`.
 4. Add a `<url>` entry to `sitemap.xml`.
+5. Add the essay to the "Essays" list in `llms.txt`.
 
 Then ship: `vercel deploy --prod`.
 
@@ -48,7 +50,7 @@ Then ship: `vercel deploy --prod`.
 
 The site is live at [productlayer.co](https://productlayer.co) (Vercel project `productlayer`; ship changes with `vercel deploy --prod`).
 
-- **Booking** runs without a backend — "Book an Audit" and "Apply for a Sprint" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`).
+- **Booking** runs without a backend — "Book an Audit", "Apply for a Sprint", and "Inquire about Fractional CPO" toggle inline request forms that compose an email to `tolu@promap.ai` in the visitor's own mail app (script at the bottom of `index.html`).
 - **Scorecard delivery** is deployed — both email-capture forms post to the `scorecard-lead` Supabase function (setup details in the next section).
 - **Contact links**: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu).
 - The homepage client-outcome section uses Brice A.'s real qualitative result. Add measured before/after figures when the client has approved numbers to publish.

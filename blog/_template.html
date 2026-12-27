@@ -12,13 +12,20 @@
 
   gtag('config', 'G-EYXRYQ97MB');
 </script>
-<!-- SLOT: POST_TITLE (also in og:title, JSON-LD headline, <h1> below) -->
+<!-- SLOT: POST_TITLE (also in og:title, twitter:title, JSON-LD headline, <h1> below) -->
 <title>POST_TITLE — Tolu</title>
-<!-- SLOT: POST_DESCRIPTION (also in og:description, JSON-LD description, index entry, feed.xml) -->
+<!-- SLOT: POST_DESCRIPTION (also in og:description, twitter:description, JSON-LD description, index entry, feed.xml) -->
 <meta name="description" content="POST_DESCRIPTION">
 <meta property="og:title" content="POST_TITLE — Tolu">
 <meta property="og:description" content="POST_DESCRIPTION">
 <meta property="og:type" content="article">
+<!-- SLOT: og:url — replace slug -->
+<meta property="og:url" content="https://productlayer.co/blog/POST_SLUG.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@LFCtolu">
+<meta name="twitter:creator" content="@LFCtolu">
+<meta name="twitter:title" content="POST_TITLE — Tolu">
+<meta name="twitter:description" content="POST_DESCRIPTION">
 <!-- SLOT: canonical — replace slug -->
 <link rel="canonical" href="https://productlayer.co/blog/POST_SLUG.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -34,7 +41,13 @@
   "headline": "POST_TITLE",
   "description": "POST_DESCRIPTION",
   "datePublished": "POST_DATE_ISO",
-  "author": { "@type": "Person", "name": "Tolu" },
+  "author": {
+    "@type": "Person",
+    "name": "Tolu Babalola",
+    "jobTitle": "Fractional CPO & Product Advisor",
+    "url": "https://productlayer.co/",
+    "sameAs": ["https://www.linkedin.com/in/tolubabalola/", "https://x.com/LFCtolu"]
+  },
   "publisher": { "@type": "Organization", "name": "Product Layer", "url": "https://productlayer.co" },
   "mainEntityOfPage": "https://productlayer.co/blog/POST_SLUG.html"
 }
@@ -47,7 +60,7 @@
   and fill every SLOT comment:
     POST_TITLE, POST_DESCRIPTION, POST_SLUG, POST_DATE (+ ISO),
     POST_TAG, READING_TIME, POST_BODY, PREV/NEXT links.
-  Then follow the 3-file workflow documented in blog/index.html.
+  Then follow the 5-file workflow documented in blog/index.html.
 ============================================================= -->
 
 <div style="background: #FBF9F5; color: #191817; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh;">
@@ -111,7 +124,7 @@
     <!-- ===== POST FOOTER (identical on every post) ===== -->
     <footer style="margin-top: clamp(48px, 8vw, 72px);">
       <div style="width: 56px; border-top: 2px solid #1F3864; margin: 0 0 28px;"></div>
-      <p style="margin: 0 0 20px; font-size: 16px; color: #33312E; max-width: 56ch;">I'm Tolu — a product manager helping small businesses turn what they know into AI systems that work. If your business is adopting AI and nothing is sticking, start with the free AI Leverage Scorecard or book an AI Leverage Audit at Product Layer.</p>
+      <p style="margin: 0 0 20px; font-size: 16px; color: #33312E; max-width: 56ch;">I'm Tolu — I've spent 15+ years building business products and marketplaces, and I now help small businesses turn what they know into AI systems that work. If AI isn't sticking in your business, start with the free AI Leverage Scorecard or book an AI Leverage Audit. If you need senior product leadership without a full-time hire, ask me about fractional CPO advisory.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline;">
         <a href="../index.html#scorecard" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">Get the Scorecard →</a>
         <a href="../index.html#book" class="hov-rule-navy" style="color: #1F3864; text-decoration: none; font-size: 15px; font-weight: 600; border-bottom: 1px solid rgba(31,56,100,0.35); padding-bottom: 1px;">Book an Audit →</a>
