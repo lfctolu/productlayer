@@ -1,6 +1,6 @@
 # Product Layer
 
-> Product Layer (https://productlayer.co/) is the product consulting practice of Tolu Babalola. It helps small businesses, B2B SaaS companies, and marketplace founders turn what they know into AI systems that measurably improve how work gets done, and provides fractional CPO leadership without a full-time executive hire.
+> Product Layer (https://productlayer.co/) is the product consulting practice of Tolu Babalola. It helps small businesses, B2B SaaS companies, and marketplace founders turn what they know into AI systems that measurably improve how work gets done, and provides fractional chief product officer (CPO) leadership without a full-time executive hire.
 
 ## Tolu Babalola
 
@@ -22,9 +22,9 @@ Every AI engagement runs the same four-stage loop: capture, build, measure, impr
 
 ## Offers
 
-- [AI Leverage Audit](https://productlayer.co/#book): $3,000, 2 weeks. A data map, the three highest-leverage workflows, and a sequenced roadmap of AI investments with the math on each.
+- [AI Leverage Audit](https://productlayer.co/ai-audit.html): $3,000, 2 weeks. A data map, the three highest-leverage workflows, and a sequenced roadmap of AI investments with the math on each.
 - [First Loop Sprint](https://productlayer.co/#book): $12,000, 4–6 weeks. One workflow captured and one working system built in the client's tools, measured against a baseline.
-- [Fractional CPO & Advisory](https://productlayer.co/#book): custom retainer, ongoing. For growing SMBs, B2B SaaS, and marketplace founders who need product strategy, roadmap discipline, team hiring and mentoring, and AI product leadership without a full-time executive hire.
+- [Fractional CPO & Advisory](https://productlayer.co/fractional-cpo.html): custom retainer, ongoing. For growing SMBs, B2B SaaS, and marketplace founders who need product strategy, roadmap discipline, team hiring and mentoring, and AI product leadership without a full-time executive hire.
 - [AI Leverage Scorecard](https://productlayer.co/#scorecard): free. Twelve questions that predict whether AI will compound in a business or scatter into abandoned subscriptions.
 
 ## Essays
