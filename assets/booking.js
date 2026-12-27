@@ -1,4 +1,4 @@
-// Booking, sprint, and fractional CPO request forms (homepage, fractional-cpo.html, ai-audit.html).
+// Request forms (homepage, ai-help.html, fractional-cpo.html).
 //
 // Each form[data-mail-form] posts to the booking-request Supabase function,
 // which saves the request and emails Tolu. If that fails for any reason, the
@@ -30,10 +30,15 @@
       return field ? field.value.trim() : "";
     }
 
+    // The homepage and prices forms also ask what the person has in mind.
+    function message() {
+      return (value("interest") ? "Interested in: " + value("interest") + "\n\n" : "") + value("message");
+    }
+
     function openMailDraft() {
       var subject = form.getAttribute("data-subject") + " — " + value("name");
       var body = "Name: " + value("name") + "\nEmail: " + value("email") +
-        (value("company") ? "\nCompany: " + value("company") : "") + "\n\n" + value("message");
+        (value("company") ? "\nCompany: " + value("company") : "") + "\n\n" + message();
       window.location.href = "mailto:" + EMAIL +
         "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
@@ -53,7 +58,7 @@
           name: value("name"),
           email: value("email"),
           company: value("company"),
-          message: value("message"),
+          message: message(),
           website: value("website"),
           page: window.location.pathname,
         }),

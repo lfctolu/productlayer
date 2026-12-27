@@ -8,6 +8,7 @@
       "permanent": true
     },
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/blog/index.html", "destination": "/blog/", "permanent": true }
+    { "source": "/blog/index.html", "destination": "/blog/", "permanent": true },
+    { "source": "/ai-audit.html", "destination": "/ai-help.html", "permanent": true }
   ]
 }

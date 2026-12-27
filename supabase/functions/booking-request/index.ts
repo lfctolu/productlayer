@@ -22,6 +22,8 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const KINDS: Record<string, string> = {
+  job: "Slowest job request",
+  // Older forms, kept so a cached page still works.
   audit: "AI Leverage Audit request",
   sprint: "First Loop Sprint application",
   fractional: "Fractional CPO inquiry",
