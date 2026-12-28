@@ -58,7 +58,7 @@ The site is live at [productlayer.co](https://productlayer.co) (Vercel project `
 - **Booking** forms post to the `booking-request` Supabase function (`supabase/functions/booking-request`), which saves the request to `booking_requests` and emails `tolu@promap.ai` with reply-to set to the visitor. If the function is unreachable, the page opens an email draft instead. To go live: `supabase db push`, then `supabase functions deploy booking-request --no-verify-jwt` (it reuses the scorecard secrets).
 - **Scorecard delivery** is deployed — both email-capture forms post to the `scorecard-lead` Supabase function (setup details in the next section).
 - **Contact links**: `tolu@promap.ai` · [linkedin.com/in/tolubabalola](https://www.linkedin.com/in/tolubabalola/) · [x.com/LFCtolu](https://x.com/LFCtolu).
-- The homepage client-outcome section uses Brice A.'s measured results, which the client approved for publishing on December 27, 2026. Don't call the 20% figure a win rate.
+- The homepage client-outcome section uses Brice A.'s measured results, which the client approved for publishing on December 27, 2026. The 20% is more deals won, not a win rate.
 
 ## Scorecard delivery (Supabase + Resend)
 
